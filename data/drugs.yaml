@@ -1,0 +1,71 @@
+# Reference layer ("gazetteer") for the knowledge graph: which drugs, their class and molecular target.
+#
+# Hand-curated from each drug's US label, section 12.1 Mechanism of Action. The class names are this project's
+# grouping (not an official FDA Established Pharmacologic Class); openFDA's EPC field is missing for 6 of these
+# labels and is inconsistent for others (it lists atezolizumab, a PD-L1 antibody, as a PD-1 blocking antibody).
+# `biograph check-reference` verifies every target below against the label's own Mechanism of Action text.
+#
+# aliases: other names used in trial registrations (sponsor code names) and papers. Used for linking.
+# set_id: the DailyMed label, pinned so the corpus is reproducible (`biograph pin-labels` fills these in).
+
+classes:
+  tnf_blocker:        {name: "TNF blocker", aliases: ["TNF inhibitor", "TNF-alpha inhibitor", "anti-TNF", "TNF blockers", "TNF inhibitors"]}
+  il17_inhibitor:     {name: "IL-17 inhibitor", aliases: ["IL-17 antagonist", "anti-IL-17", "IL-17 inhibitors", "interleukin-17 inhibitor"]}
+  il23_p19_inhibitor: {name: "IL-23 p19 inhibitor", aliases: ["IL-23 inhibitor", "IL-23 inhibitors", "anti-IL-23", "IL-23 p19 inhibitors", "interleukin-23 inhibitor"]}
+  il12_23_inhibitor:  {name: "IL-12/IL-23 p40 inhibitor", aliases: ["IL-12/23 inhibitor", "IL-12 and IL-23 inhibitor", "p40 inhibitor"]}
+  il6r_inhibitor:     {name: "IL-6 receptor inhibitor", aliases: ["IL-6R inhibitor", "IL-6 inhibitor", "IL-6 receptor antagonist", "IL-6 receptor inhibitors", "interleukin-6 receptor inhibitor"]}
+  pd1_inhibitor:      {name: "PD-1 inhibitor", aliases: ["anti-PD-1", "PD-1 blocking antibody", "PD-1 inhibitors"]}
+  pdl1_inhibitor:     {name: "PD-L1 inhibitor", aliases: ["anti-PD-L1", "PD-L1 blocking antibody", "PD-L1 inhibitors"]}
+  integrin_inhibitor: {name: "Integrin inhibitor", aliases: ["integrin receptor antagonist", "anti-integrin", "integrin inhibitors"]}
+  cd20_antibody:      {name: "CD20-directed antibody", aliases: ["anti-CD20", "CD20 antibody", "CD20-directed antibodies", "anti-CD20 antibodies"]}
+  adc:                {name: "Antibody-drug conjugate", aliases: ["ADC", "ADCs", "antibody-drug conjugates", "antibody drug conjugate"]}
+
+targets:
+  TNF:     {name: "TNF-alpha", check: "TNF|tumor necrosis factor"}
+  IL17A:   {name: "IL-17A", check: "IL-17A|interleukin-17A|interleukin 17A"}
+  IL17F:   {name: "IL-17F", check: "IL-17F|interleukin-17F"}
+  IL17RA:  {name: "IL-17 receptor A", check: "IL-17RA|IL-17 receptor A|interleukin-17 receptor A"}
+  P19:     {name: "IL-23 p19 subunit", check: "p19"}
+  P40:     {name: "IL-12/IL-23 p40 subunit", check: "p40"}
+  IL6R:    {name: "IL-6 receptor", check: "IL-6 receptor|interleukin-6 receptor|IL-6R"}
+  PD1:     {name: "PD-1", check: "PD-1"}
+  PDL1:    {name: "PD-L1", check: "PD-L1"}
+  A4B7:    {name: "alpha4beta7 integrin", check: "α4β7|alpha4beta7|alpha 4 beta 7"}
+  A4:      {name: "alpha4 integrin", check: "α4|alpha4|alpha 4"}
+  CD20:    {name: "CD20", check: "CD20"}
+  HER2:    {name: "HER2", check: "HER2"}
+  CD30:    {name: "CD30", check: "CD30"}
+  NECTIN4: {name: "Nectin-4", check: "Nectin-4|Nectin 4"}
+
+drugs:
+  - {id: adalimumab, brand: HUMIRA, class: tnf_blocker, targets: [TNF], modality: monoclonal antibody, aliases: [D2E7]}
+  - {id: infliximab, brand: REMICADE, class: tnf_blocker, targets: [TNF], modality: chimeric monoclonal antibody, aliases: []}
+  - {id: etanercept, brand: ENBREL, class: tnf_blocker, targets: [TNF], modality: Fc fusion protein, aliases: []}
+  - {id: golimumab, brand: SIMPONI ARIA, class: tnf_blocker, targets: [TNF], modality: monoclonal antibody, aliases: [CNTO 148, SIMPONI]}
+  - {id: certolizumab pegol, brand: CIMZIA, class: tnf_blocker, targets: [TNF], modality: PEGylated Fab' fragment, aliases: [CDP870, certolizumab]}
+  - {id: secukinumab, brand: COSENTYX, class: il17_inhibitor, targets: [IL17A], modality: monoclonal antibody, aliases: [AIN457]}
+  - {id: ixekizumab, brand: TALTZ, class: il17_inhibitor, targets: [IL17A], modality: monoclonal antibody, aliases: [LY2439821]}
+  - {id: brodalumab, brand: SILIQ, class: il17_inhibitor, targets: [IL17RA], modality: monoclonal antibody, aliases: [AMG 827]}
+  - {id: bimekizumab, brand: BIMZELX, class: il17_inhibitor, targets: [IL17A, IL17F], modality: monoclonal antibody, aliases: [UCB4940]}
+  - {id: ustekinumab, brand: STELARA, class: il12_23_inhibitor, targets: [P40], modality: monoclonal antibody, aliases: [CNTO 1275]}
+  - {id: guselkumab, brand: TREMFYA, class: il23_p19_inhibitor, targets: [P19], modality: monoclonal antibody, aliases: [CNTO 1959]}
+  - {id: risankizumab, brand: SKYRIZI, class: il23_p19_inhibitor, targets: [P19], modality: monoclonal antibody, aliases: [BI 655066, ABBV-066]}
+  - {id: tildrakizumab, brand: ILUMYA, class: il23_p19_inhibitor, targets: [P19], modality: monoclonal antibody, aliases: [MK-3222, SCH 900222]}
+  - {id: mirikizumab, brand: OMVOH, class: il23_p19_inhibitor, targets: [P19], modality: monoclonal antibody, aliases: [LY3074828]}
+  - {id: tocilizumab, brand: ACTEMRA, class: il6r_inhibitor, targets: [IL6R], modality: monoclonal antibody, aliases: []}
+  - {id: sarilumab, brand: KEVZARA, class: il6r_inhibitor, targets: [IL6R], modality: monoclonal antibody, aliases: [SAR153191]}
+  - {id: pembrolizumab, brand: KEYTRUDA, class: pd1_inhibitor, targets: [PD1], modality: monoclonal antibody, aliases: [MK-3475]}
+  - {id: nivolumab, brand: OPDIVO, class: pd1_inhibitor, targets: [PD1], modality: monoclonal antibody, aliases: [BMS-936558, ONO-4538]}
+  - {id: cemiplimab, brand: LIBTAYO, class: pd1_inhibitor, targets: [PD1], modality: monoclonal antibody, aliases: [REGN2810]}
+  - {id: atezolizumab, brand: TECENTRIQ, class: pdl1_inhibitor, targets: [PDL1], modality: monoclonal antibody, aliases: [MPDL3280A]}
+  - {id: durvalumab, brand: IMFINZI, class: pdl1_inhibitor, targets: [PDL1], modality: monoclonal antibody, aliases: [MEDI4736]}
+  - {id: avelumab, brand: BAVENCIO, class: pdl1_inhibitor, targets: [PDL1], modality: monoclonal antibody, aliases: [MSB0010718C]}
+  - {id: vedolizumab, brand: ENTYVIO, class: integrin_inhibitor, targets: [A4B7], modality: monoclonal antibody, aliases: [MLN0002]}
+  - {id: natalizumab, brand: TYSABRI, class: integrin_inhibitor, targets: [A4], modality: monoclonal antibody, aliases: [BG00002]}
+  - {id: rituximab, brand: RITUXAN, class: cd20_antibody, targets: [CD20], modality: chimeric monoclonal antibody, aliases: [IDEC-C2B8]}
+  - {id: ocrelizumab, brand: OCREVUS, class: cd20_antibody, targets: [CD20], modality: monoclonal antibody, aliases: [RO4964913]}
+  - {id: ofatumumab, brand: KESIMPTA, class: cd20_antibody, targets: [CD20], modality: monoclonal antibody, aliases: [OMB157]}
+  - {id: ado-trastuzumab emtansine, brand: KADCYLA, class: adc, targets: [HER2], modality: antibody-drug conjugate, aliases: [T-DM1, trastuzumab emtansine]}
+  - {id: fam-trastuzumab deruxtecan, brand: ENHERTU, class: adc, targets: [HER2], modality: antibody-drug conjugate, aliases: [T-DXd, DS-8201a, trastuzumab deruxtecan]}
+  - {id: brentuximab vedotin, brand: ADCETRIS, class: adc, targets: [CD30], modality: antibody-drug conjugate, aliases: [SGN-35]}
+  - {id: enfortumab vedotin, brand: PADCEV, class: adc, targets: [NECTIN4], modality: antibody-drug conjugate, aliases: [ASG-22CE]}

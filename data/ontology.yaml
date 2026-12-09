@@ -1,0 +1,60 @@
+# Graph schema (the "ontology"): node labels, allowed relationships, and controlled vocabularies.
+# The loader refuses any relationship not listed here, and Text2Cypher may only use these names.
+
+nodes:
+  Document:  "a source document (label, trial record, paper abstract, uploaded file, web page)"
+  Chunk:     "a passage of a Document, with an embedding; the lexical layer"
+  Drug:      "a therapeutic biologic (reference layer, config/drugs.yaml)"
+  DrugClass: "a pharmacological class (reference layer)"
+  Target:    "a molecular target (reference layer)"
+  Trial:     "a ClinicalTrials.gov study"
+  Condition: "a condition studied in a trial (MeSH term from ClinicalTrials.gov)"
+  Sponsor:   "lead sponsor of a trial"
+  Outcome:   "a primary or secondary outcome measure of a trial"
+  Publication: "a Europe PMC open-access article (abstract)"
+  AssayFormat: "an anti-drug-antibody / bioanalytical assay format (controlled vocabulary below)"
+  ImmunogenicityFinding: "an anti-drug-antibody result extracted from text by the LLM, with its quote"
+
+relationships:            # (from) -TYPE-> (to)
+  HAS_CHUNK:      [Document, Chunk]
+  NEXT:           [Chunk, Chunk]
+  MENTIONS:       [Chunk, "Drug|DrugClass|Target|AssayFormat|Condition"]
+  IN_CLASS:       [Drug, DrugClass]
+  TARGETS:        [Drug, Target]
+  HAS_LABEL:      [Drug, Document]
+  INVOLVES:       [Trial, Drug]
+  STUDIES:        [Trial, Condition]
+  SPONSORED_BY:   [Trial, Sponsor]
+  HAS_OUTCOME:    [Trial, Outcome]
+  REGISTERED_AS:  [Trial, Document]
+  ABOUT:          [Publication, Drug]
+  PUBLISHED_AS:   [Publication, Document]
+  DESCRIBES_ASSAY: ["Publication|ImmunogenicityFinding", AssayFormat]
+  HAS_FINDING:    [Drug, ImmunogenicityFinding]
+  FROM_CHUNK:     [ImmunogenicityFinding, Chunk]
+
+# Anti-drug-antibody assay formats. Matched in text with these patterns (case-insensitive, word boundaries).
+assay_formats:
+  ecl_bridging:      {name: "Electrochemiluminescence (ECL) bridging assay", patterns: ["electrochemiluminescen\\w*", "\\bECL(?:A)?\\b", "Meso Scale", "\\bMSD\\b"]}
+  elisa:             {name: "ELISA", patterns: ["\\bELISA\\b", "enzyme-linked immunosorbent", "enzyme linked immunosorbent"]}
+  bridging:          {name: "Bridging immunoassay", patterns: ["bridging (?:immuno)?assay", "bridging format"]}
+  acid_dissociation: {name: "Acid dissociation (drug-tolerant) pretreatment", patterns: ["acid dissociation", "acid[- ]treatment", "drug[- ]tolerant", "drug tolerance", "affinity capture elution", "\\bACE\\b assay"]}
+  cell_based_nab:    {name: "Cell-based neutralizing antibody assay", patterns: ["cell-based (?:neutraliz\\w+|NAb|assay)", "cell based neutraliz\\w+"]}
+  competitive_nab:   {name: "Competitive ligand-binding NAb assay", patterns: ["competitive ligand[- ]binding", "non-cell-based neutraliz\\w+", "CLB assay"]}
+  radioimmunoassay:  {name: "Radioimmunoassay", patterns: ["radioimmunoassay", "\\bRIA\\b", "radioimmunoprecipitation"]}
+  spr:               {name: "Surface plasmon resonance", patterns: ["surface plasmon resonance", "\\bSPR\\b", "Biacore"]}
+  lc_ms:             {name: "LC-MS/MS", patterns: ["LC-MS/MS", "LC–MS/MS", "liquid chromatography[- ]tandem mass", "\\bLC-MS\\b"]}
+  homogeneous_mobility: {name: "Homogeneous mobility shift assay", patterns: ["homogeneous mobility shift", "\\bHMSA\\b"]}
+
+# Words that mark an outcome measure as an immunogenicity (anti-drug antibody) outcome.
+# The drug's own names are added per drug ("anti-pembrolizumab antibodies").
+immunogenicity_outcome_patterns:
+  - "anti-?drug antibod"
+  - "antidrug antibod"
+  - "\\bADAs?\\b"
+  - "immunogenicity"
+  - "neutrali[sz]ing antibod"
+  - "\\bNAbs?\\b"
+  - "anti-?therapeutic antibod"
+  - "\\bHACA\\b|\\bHAHA\\b|\\bHAMA\\b"
+  - "human anti-(?:chimeric|human|mouse) antibod"

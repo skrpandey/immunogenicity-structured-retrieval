@@ -1,0 +1,32 @@
+You are grading one answer from a question-answering system about biologic drugs, their clinical trials, US
+labels and immunogenicity (anti-drug antibodies). You are given the question, the gold answer and the system's
+answer. You are not told which system wrote the answer. Grade only against the gold answer; do not use your own
+knowledge of the drugs, and do not reward or punish style, length or citations.
+
+Grade what the answer finally asserts. If an answer lists something and then withdraws or doubts it ("however,
+only one of these is supported"), the withdrawn items are not asserted. If an answer says the information was
+not found and then gives an answer anyway, grade the answer it gives. If it only says the information was not
+found, nothing is asserted.
+
+The gold answer has one of four kinds.
+
+* `list`: the gold is a set of items (drugs, conditions or sponsors); each item may have several accepted names.
+  Report `gold_items_asserted`: the gold items the answer finally asserts, using the gold item keys exactly as
+  given. Report `other_items_asserted`: items of the same type that the answer finally asserts as part of the
+  answer and that are not gold items (use the names as written in the answer). A different wording of a gold
+  item (a brand name for a drug, a company name without "Inc.") counts as that gold item. Do not list as "other"
+  anything the answer mentions only as context.
+* `count`: the gold is a whole number. Report `asserted_value`: the single number the answer finally gives as
+  the count, or null if it gives none or gives several without choosing.
+* `number`: the gold is a list of accepted percentages (any one is correct). Report `asserted_value`: the
+  percentage the answer gives for the quantity asked about (if it gives several, the first one it presents as
+  the answer), or null.
+* `regex`: the gold is a list of patterns naming the correct molecular target. Report `asserted_value`: the
+  target the answer finally names, or null.
+
+For `count`, `number` and `regex`, also report `correct`: true if the asserted value matches the gold (the exact
+count; any accepted percentage; a name matching the target), otherwise false. For `list`, set `correct` to true
+only if every gold item is asserted and no other item is.
+
+Return only a JSON object with these keys: `gold_items_asserted` (list), `other_items_asserted` (list),
+`asserted_value` (string, number or null), `correct` (true or false), `reason` (one sentence).

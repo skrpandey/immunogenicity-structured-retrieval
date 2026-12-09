@@ -1,0 +1,205 @@
+# Machine-written by `biograph pin-labels`: the DailyMed label (SPL set id) used for each drug.
+# A set id is stable across label revisions; `spl_version` records the revision that was pinned.
+adalimumab:
+  labeler: ABBVIE INC.
+  published: Feb 06, 2026
+  set_id: 608d4f0d-b19f-46d3-749a-7159aa5f933d
+  spl_version: 2154
+  title: HUMIRA (ADALIMUMAB) KIT [ABBVIE INC.]
+ado-trastuzumab emtansine:
+  labeler: GENENTECH, INC.
+  published: Apr 03, 2026
+  set_id: 23f3c1f4-0fc8-4804-a9e3-04cf25dd302e
+  spl_version: 35
+  title: KADCYLA (ADO-TRASTUZUMAB EMTANSINE) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION
+    [GENENTECH, INC.]
+atezolizumab:
+  labeler: GENENTECH, INC.
+  published: Oct 16, 2026
+  set_id: 6fa682c9-a312-4932-9831-f286908660ee
+  spl_version: 46
+  title: TECENTRIQ (ATEZOLIZUMAB) INJECTION, SOLUTION [GENENTECH, INC.]
+avelumab:
+  labeler: EMD SERONO, INC.
+  published: Sep 25, 2026
+  set_id: 5cd725a1-2fa4-408a-a651-57a7b84b2118
+  spl_version: 25
+  title: BAVENCIO (AVELUMAB) INJECTION, SOLUTION, CONCENTRATE [EMD SERONO, INC.]
+bimekizumab:
+  labeler: UCB, INC.
+  published: Nov 09, 2026
+  set_id: 26b88358-871f-4c80-9d80-b2fb16477f81
+  spl_version: 15
+  title: BIMZELX (BIMEKIZUMAB) INJECTION, SOLUTION [UCB, INC.]
+brentuximab vedotin:
+  labeler: SEAGEN INC.
+  published: Nov 17, 2025
+  set_id: 3904f8dd-1aef-3490-e48f-bd55f32ed67f
+  spl_version: 38
+  title: ADCETRIS (BRENTUXIMAB VEDOTIN) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION
+    [SEAGEN INC.]
+brodalumab:
+  labeler: BAUSCH HEALTH US LLC
+  published: Jun 10, 2026
+  set_id: 1a550c33-456a-4833-814e-8591aea7c688
+  spl_version: 24
+  title: SILIQ (BRODALUMAB) INJECTION [BAUSCH HEALTH US LLC]
+cemiplimab:
+  labeler: REGENERON PHARMACEUTICALS, INC.
+  published: Sep 10, 2026
+  set_id: 4347ae1f-d397-4f18-8b70-03897e1c054a
+  spl_version: 24
+  title: LIBTAYO (CEMIPLIMAB-RWLC) INJECTION [REGENERON PHARMACEUTICALS, INC.]
+certolizumab pegol:
+  labeler: UCB, INC.
+  published: Nov 02, 2026
+  set_id: b4c2c9dc-a0bb-4d64-a667-a67ebe88392d
+  spl_version: 48
+  title: CIMZIA (CERTOLIZUMAB PEGOL) KIT CIMZIA (CERTOLIZUMAB PEGOL) INJECTION, SOLUTION
+    [UCB, INC.]
+durvalumab:
+  labeler: ASTRAZENECA PHARMACEUTICALS LP
+  published: Nov 27, 2026
+  set_id: 8baba4ea-2855-42fa-9bd9-5a7548d4cec3
+  spl_version: 35
+  title: IMFINZI (DURVALUMAB) INJECTION, SOLUTION [ASTRAZENECA PHARMACEUTICALS LP]
+enfortumab vedotin:
+  labeler: SEAGEN INC.
+  published: Aug 17, 2026
+  set_id: b5631d3e-4604-4363-8f20-11dfc5a4a8ed
+  spl_version: 18
+  title: PADCEV EJFV (ENFORTUMAB VEDOTIN) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION
+    [SEAGEN INC.]
+etanercept:
+  labeler: IMMUNEX CORPORATION
+  published: Nov 25, 2026
+  set_id: a002b40c-097d-47a5-957f-7a7b1807af7f
+  spl_version: 219
+  title: ENBREL (ETANERCEPT) KIT ENBREL (ETANERCEPT) SOLUTION [IMMUNEX CORPORATION]
+fam-trastuzumab deruxtecan:
+  labeler: DAIICHI SANKYO INC.
+  published: May 28, 2026
+  set_id: 7e67e73e-ddf4-4e4d-8b50-09d7514910b6
+  spl_version: 28
+  title: ENHERTU (FAM-TRASTUZUMAB DERUXTECAN-NXKI) INJECTION, POWDER, LYOPHILIZED,
+    FOR SOLUTION [DAIICHI SANKYO INC.]
+golimumab:
+  labeler: JANSSEN BIOTECH, INC.
+  published: Sep 11, 2025
+  set_id: 9e260a47-55af-4c92-8d88-a86ccc767fff
+  spl_version: 28
+  title: SIMPONI ARIA (GOLIMUMAB) SOLUTION [JANSSEN BIOTECH, INC.]
+guselkumab:
+  labeler: JANSSEN BIOTECH, INC.
+  published: Oct 23, 2026
+  set_id: 1e6dc9ae-1c4c-42d9-87aa-c315ecc51b56
+  spl_version: 30
+  title: TREMFYA (GUSELKUMAB) INJECTION TREMFYA (GUSELKUMAB) INJECTION [JANSSEN BIOTECH,
+    INC.]
+infliximab:
+  labeler: JANSSEN BIOTECH, INC.
+  published: Jun 05, 2025
+  set_id: a0a046c1-056d-45a9-bfd9-13b47c24f257
+  spl_version: 37
+  title: REMICADE (INFLIXIMAB) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [JANSSEN
+    BIOTECH, INC.]
+ixekizumab:
+  labeler: ELI LILLY AND COMPANY
+  published: Jun 23, 2026
+  set_id: ac96658a-d7dc-4c7c-8928-2adcdf4318b2
+  spl_version: 40
+  title: TALTZ (IXEKIZUMAB) INJECTION, SOLUTION [ELI LILLY AND COMPANY]
+mirikizumab:
+  labeler: ELI LILLY AND COMPANY
+  published: Aug 11, 2026
+  set_id: 472cbe04-263e-433d-9a0f-58c1b50b715a
+  spl_version: 19
+  title: OMVOH (MIRIKIZUMAB-MRKZ) INJECTION, SOLUTION OMVOH (MIRIKIZUMAB-MRKZ) KIT
+    [ELI LILLY AND COMPANY]
+natalizumab:
+  labeler: BIOGEN INC.
+  published: Oct 16, 2026
+  set_id: c5fdde91-1989-4dd2-9129-4f3323ea2962
+  spl_version: 48
+  title: TYSABRI (NATALIZUMAB) INJECTION [BIOGEN INC.]
+nivolumab:
+  labeler: E.R. SQUIBB & SONS, L.L.C.
+  published: Aug 28, 2026
+  set_id: f570b9c4-6846-4de2-abfa-4d0a4ae4e394
+  spl_version: 68
+  title: OPDIVO (NIVOLUMAB) INJECTION [E.R. SQUIBB & SONS, L.L.C.]
+ocrelizumab:
+  labeler: GENENTECH, INC.
+  published: May 20, 2026
+  set_id: 9da42362-3bb5-4b83-b4bb-b59fd4e55f0d
+  spl_version: 24
+  title: OCREVUS (OCRELIZUMAB) INJECTION [GENENTECH, INC.]
+ofatumumab:
+  labeler: NOVARTIS PHARMACEUTICALS CORPORATION
+  published: Apr 10, 2026
+  set_id: 6a8a3f53-2062-48ff-9dbe-b939df133ca3
+  spl_version: 11
+  title: KESIMPTA (OFATUMUMAB) INJECTION, SOLUTION [NOVARTIS PHARMACEUTICALS CORPORATION]
+pembrolizumab:
+  labeler: 'MERCK SHARP & DOHME LLC '
+  published: Nov 02, 2026
+  set_id: 9333c79b-d487-4538-a9f0-71b91a02b287
+  spl_version: 229
+  title: KEYTRUDA (PEMBROLIZUMAB) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION KEYTRUDA
+    (PEMBROLIZUMAB) INJECTION, SOLUTION [MERCK SHARP & DOHME LLC ]
+risankizumab:
+  labeler: ABBVIE INC.
+  published: Nov 02, 2026
+  set_id: 7148c8eb-b39e-e20a-6494-a6df82392858
+  spl_version: 180
+  title: SKYRIZI (RISANKIZUMAB-RZAA) INJECTION SKYRIZI (RISANKIZUMAB-RZAA) KIT SKYRIZI
+    (RISANKIZUMAB-RZAA) INJECTION, SOLUTION [ABBVIE INC.]
+rituximab:
+  labeler: GENENTECH, INC.
+  published: Jan 08, 2025
+  set_id: b172773b-3905-4a1c-ad95-bab4b6126563
+  spl_version: 36
+  title: RITUXAN (RITUXIMAB) INJECTION, SOLUTION [GENENTECH, INC.]
+sarilumab:
+  labeler: SANOFI-AVENTIS U.S. LLC
+  published: Mar 11, 2026
+  set_id: 827bc01c-d379-4266-a18c-c7f904b76af3
+  spl_version: 15
+  title: KEVZARA (SARILUMAB) INJECTION, SOLUTION [SANOFI-AVENTIS U.S. LLC]
+secukinumab:
+  labeler: NOVARTIS PHARMACEUTICALS CORPORATION
+  published: Nov 23, 2026
+  set_id: 77c4b13e-7df3-42d4-81db-3d0cddb7f67a
+  spl_version: 32
+  title: COSENTYX (SECUKINUMAB) INJECTION COSENTYX (SECUKINUMAB) INJECTION, SOLUTION,
+    CONCENTRATE [NOVARTIS PHARMACEUTICALS CORPORATION]
+tildrakizumab:
+  labeler: SUN PHARMACEUTICAL INDUSTRIES, INC.
+  published: Nov 03, 2026
+  set_id: c6a322bb-51b9-4f0e-8642-62a9682ffcde
+  spl_version: 21
+  title: ILUMYA (TILDRAKIZUMAB-ASMN) INJECTION, SOLUTION [SUN PHARMACEUTICAL INDUSTRIES,
+    INC.]
+tocilizumab:
+  labeler: GENENTECH, INC.
+  published: Dec 19, 2025
+  set_id: 2e5365ff-cb2a-4b16-b2c7-e35c6bf2de13
+  spl_version: 53
+  title: ACTEMRA (TOCILIZUMAB) INJECTION, SOLUTION, CONCENTRATE ACTEMRA (TOCILIZUMAB)
+    INJECTION, SOLUTION ACTEMRA ACTPEN (TOCILIZUMAB) INJECTION, SOLUTION [GENENTECH,
+    INC.]
+ustekinumab:
+  labeler: JANSSEN BIOTECH, INC.
+  published: Sep 10, 2026
+  set_id: c77a9664-e3bb-4023-b400-127aa53bca2b
+  spl_version: 49
+  title: STELARA (USTEKINUMAB) INJECTION, SOLUTION STELARA (USTEKINUMAB) SOLUTION
+    [JANSSEN BIOTECH, INC.]
+vedolizumab:
+  labeler: TAKEDA PHARMACEUTICALS AMERICA, INC.
+  published: May 13, 2026
+  set_id: 6e94621c-1a95-4af9-98d1-52b9e6f1949c
+  spl_version: 26
+  title: ENTYVIO (VEDOLIZUMAB) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION ENTYVIO
+    PEN (VEDOLIZUMAB) INJECTION, SOLUTION ENTYVIO (VEDOLIZUMAB) INJECTION, SOLUTION
+    [TAKEDA PHARMACEUTICALS AMERICA, INC.]
