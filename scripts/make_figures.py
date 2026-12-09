@@ -154,7 +154,7 @@ def fig3_worked_example() -> None:
     """Figure 3: the counting question with the median reference count, answered by three methods."""
     from matplotlib.patches import FancyBboxPatch, Rectangle
     qid = "count:brentuximab vedotin"
-    q = next(json.loads(line) for line in (EVAL / "r2-llama8b-test" / "questions.jsonl").read_text().splitlines()
+    q = next(json.loads(line) for line in (ROOT / "data" / "questions.jsonl").read_text().splitlines()
              if json.loads(line)["id"] == qid)
     evidence = [e.split(":", 1)[1] for e in q["evidence"]]
     rows = {}
