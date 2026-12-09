@@ -88,7 +88,7 @@ def table(title, header, rows):
 def check_scores():
     bad = n = 0
     for run in ["r2-llama8b-test", "r2-gptoss120b-test"]:
-        gold = {json.loads(l)["id"]: json.loads(l) for l in (RES / run / "questions.jsonl").read_text().splitlines()}
+        gold = {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "data" / "questions.jsonl").read_text().splitlines()}
         for line in (RES / run / "results.jsonl").read_text().splitlines():
             r = json.loads(line)
             n += 1
