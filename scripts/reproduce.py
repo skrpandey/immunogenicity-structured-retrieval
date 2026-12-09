@@ -96,6 +96,104 @@ def check_scores():
     print(f"Re-scored {n} stored answers: {bad} differ from the stored scores")
 
 
+def leave_one_class_out(test):
+    rows = []
+    for a, b in [("graph", "filtered"), ("graph", "cards_filtered")]:
+        row = [f"{a} - {b}"]
+        for n in MODELS:
+            by = test[n]
+            classes = sorted({drug_class(q) for q in by})
+            vals = [statistics.fmean(by[q][a]["score"] - by[q][b]["score"] for q in by if drug_class(q) != c)
+                    for c in classes]
+            row.append(f"{r2(min(vals))} to {r2(max(vals))}")
+        rows.append(row)
+    table("Leave-one-class-out paired differences (range over the eight omitted classes)",
+          ["comparison"] + list(MODELS), rows)
+
+
+def grader_disagreements(test):
+    rows = []
+    for n, prefix in MODELS.items():
+        by = test[n]
+        pairs = []
+        for line in (RES / f"{prefix}-test" / "judgments.jsonl").read_text().splitlines():
+            x = json.loads(line)
+            if x.get("judge_score") is not None:
+                r = by[x["id"]][x["mode"]]
+                pairs.append((r["score"], x["judge_score"], r["category"]))
+        rule_only = [c for r, j, c in pairs if r == 1.0 and j != 1.0]
+        llm_only = [c for r, j, c in pairs if j == 1.0 and r != 1.0]
+        single = sum(c in CATEGORIES["single_label"] for c in rule_only)
+        rows.append([n, len(pairs), len(rule_only) + len(llm_only), len(rule_only), single, len(llm_only),
+                     r2(statistics.fmean(j - r for r, j, _ in pairs), "0.001")])
+    table("Disagreements between rule-based scoring and LLM grading on the maximum score",
+          ["answering LLM", "graded answers", "disagreements", "rule-based maximum only", "of which single-label",
+           "LLM-graded maximum only", "mean LLM-graded minus rule-based"], rows)
+
+
+def without_findings():
+    by = defaultdict(dict)
+    for line in (RES / "r2-llama8b-nofindings-test" / "results.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        by[r["id"]][r["mode"]] = r
+    ids = sorted(by)
+    rows = []
+    for c, sub in [("all", ids)] + [(c, [q for q in ids if by[q]["graph"]["category"] in t])
+                                    for c, t in CATEGORIES.items()]:
+        d, lo, hi = paired_bootstrap([by[q]["graph_nofindings"]["score"] for q in sub],
+                                     [by[q]["graph"]["score"] for q in sub])
+        rows.append([c, len(sub), r2(mean(by, "graph", sub), "0.001"), r2(mean(by, "graph_nofindings", sub), "0.001"),
+                     f"{r2(d, '0.001')} [{r2(lo)}, {r2(hi)}]"])
+    primary = load("r2-llama8b-test")
+    d, lo, hi = paired_bootstrap([by[q]["graph_nofindings"]["score"] for q in ids],
+                                 [primary[q]["filtered"]["score"] for q in ids])
+    rows.append(["graph without findings - filtered (primary run)", len(ids), "", "", f"{r2(d)} [{r2(lo)}, {r2(hi)}]"])
+    with_findings = json.loads((RES / "analysis" / "findings_in_graph_context.json").read_text())
+    same = sum(by[q]["graph"]["score"] == primary[q]["graph"]["score"] for q in ids)
+    print(f"\nQuestions with findings in the graph-facts context: {len(with_findings)}; "
+          f"graph facts scored as in the primary run: {same} of {len(ids)}")
+    table("Graph facts with and without LLM-extracted findings, Llama 3.1 8B, same run",
+          ["questions", "n", "graph", "graph without findings", "without - with [95% CI]"], rows)
+
+
+def nab_questions(test):
+    rows = []
+    for r in json.loads((RES / "analysis" / "nab_questions.json").read_text()):
+        ref_set = set(r["reference"])
+        ctx = [len(ref_set & set(r[f"nab_in_context_{m}"])) for m in ("filtered", "cards_filtered", "graph")]
+        scores = [r2(test[n][r["id"]][m]["score"]) for m in ("filtered", "cards_filtered", "graph") for n in MODELS]
+        rows.append([r["id"].split(":", 1)[1], len(ref_set), len(ref_set & set(r["nab_figure_extracted"])), *ctx,
+                     r["graph_summary_chars"], *scores])
+    table("NAb questions: reference labels, extracted NAb figures, NAb statements in the context, scores",
+          ["class", "reference labels", "NAb figure extracted", "in context: filtered", "filtered cards", "graph",
+           "graph summary characters"] + [f"{m}, {n}" for m in ("filtered", "cards_filtered", "graph") for n in MODELS],
+          rows)
+
+
+NAB_PCTS_IN_ADA_REFERENCE = {"ixekizumab": {"4", "8"}, "pembrolizumab": {"0.5"}}
+
+
+def reference_check():
+    rows = json.loads((RES / "analysis" / "reference_check.json").read_text())
+    for split in ("test", "dev"):
+        r = [x for x in rows if x["split"] == split]
+        print(f"\nReference answers reproduced by scripts/check_reference.py, {split}: "
+              f"{sum(x['match'] for x in r)} of {len(r)}")
+        for x in r:
+            if not x["match"]:
+                print(f"  {x['id']}: only reference {x.get('only_reference')}, only check {x.get('only_check')}")
+    gold = {q["id"]: q for q in map(json.loads, (ROOT / "data" / "questions.jsonl").read_text().splitlines())}
+    n = 0
+    for p in MODELS.values():
+        for line in (RES / f"{p}-test" / "results.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            d = r["id"].split(":", 1)[1]
+            if r["category"] == "lookup_label_ada" and d in NAB_PCTS_IN_ADA_REFERENCE and r["score"] == 1.0:
+                q = dict(gold[r["id"]], gold=[x for x in gold[r["id"]]["gold"] if x not in NAB_PCTS_IN_ADA_REFERENCE[d]])
+                n += score(q, r["answer"])["score"] != 1.0
+    print(f"Label answers credited only through a NAb percentage: {n}")
+
+
 def main():
     check_scores()
     test = {name: load(f"{p}-test") for name, p in MODELS.items()}
@@ -155,6 +253,12 @@ def main():
         table(f"Repeat runs, paired differences, {n}", ["comparison", "run 1", "run 2", "run 3"],
               [[f"{a} - {b}"] + [diff(d, a, b, ids) for d in data]
                for a, b in [("graph", "filtered"), ("graph", "cards_filtered")]])
+
+    leave_one_class_out(test)
+    grader_disagreements(test)
+    without_findings()
+    nab_questions(test)
+    reference_check()
 
 
 if __name__ == "__main__":
