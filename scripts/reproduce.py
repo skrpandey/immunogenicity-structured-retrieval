@@ -1,5 +1,6 @@
 """Recompute the scores, paired differences and robustness summaries reported in the paper."""
 import json
+import re
 import random
 import statistics
 from collections import defaultdict
@@ -183,15 +184,32 @@ def reference_check():
             if not x["match"]:
                 print(f"  {x['id']}: only reference {x.get('only_reference')}, only check {x.get('only_check')}")
     gold = {q["id"]: q for q in map(json.loads, (ROOT / "data" / "questions.jsonl").read_text().splitlines())}
-    n = 0
-    for p in MODELS.values():
-        for line in (RES / f"{p}-test" / "results.jsonl").read_text().splitlines():
+    para = {q["id"]: q for q in map(json.loads, (ROOT / "data" / "questions_paraphrased.jsonl").read_text().splitlines())}
+    checked = changed = graded = depends = 0
+    for run in sorted(d.name for d in RES.iterdir() if (d / "results.jsonl").exists()):
+        qs = para if "para" in run else gold
+        for line in (RES / run / "results.jsonl").read_text().splitlines():
             r = json.loads(line)
             d = r["id"].split(":", 1)[1]
-            if r["category"] == "lookup_label_ada" and d in NAB_PCTS_IN_ADA_REFERENCE and r["score"] == 1.0:
-                q = dict(gold[r["id"]], gold=[x for x in gold[r["id"]]["gold"] if x not in NAB_PCTS_IN_ADA_REFERENCE[d]])
-                n += score(q, r["answer"])["score"] != 1.0
-    print(f"Label answers credited only through a NAb percentage: {n}")
+            if r["category"] != "lookup_label_ada" or d not in NAB_PCTS_IN_ADA_REFERENCE:
+                continue
+            q = qs[r["id"]]
+            reduced = dict(q, gold=[x for x in q["gold"] if x not in NAB_PCTS_IN_ADA_REFERENCE[d]])
+            checked += 1
+            changed += score(q, r["answer"])["score"] != score(reduced, r["answer"])["score"]
+        jpath = RES / run / "judgments.jsonl"
+        if jpath.exists():
+            for line in jpath.read_text().splitlines():
+                j = json.loads(line)
+                d = j["id"].split(":", 1)[1]
+                if not j["id"].startswith("label_ada:") or d not in NAB_PCTS_IN_ADA_REFERENCE or j.get("judge_score") != 1.0:
+                    continue
+                graded += 1
+                stated = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(j["verdict"].get("asserted_value")))}
+                others = {float(x) for x in qs[j["id"]]["gold"] if x not in NAB_PCTS_IN_ADA_REFERENCE[d]}
+                depends += not (stated & others)
+    print(f"Label answers re-scored without the NAb percentages, all runs: {checked}; scores changed: {changed}")
+    print(f"LLM grades of maximum for these labels: {graded}; resting only on a NAb percentage: {depends}")
 
 
 def main():
