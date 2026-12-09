@@ -1,0 +1,128 @@
+{
+ "split": "test",
+ "questions": 110,
+ "llm": "ollama:llama3.1:8b",
+ "scorer": 2,
+ "drug_classes": 8,
+ "context_chars_budget": 8000,
+ "table": {
+  "class_conditions": {
+   "n": 8,
+   "graph": 0.972,
+   "graph_nofindings": 0.977
+  },
+  "class_cross_source": {
+   "n": 8,
+   "graph": 0.908,
+   "graph_nofindings": 0.933
+  },
+  "class_label_nab": {
+   "n": 7,
+   "graph": 0.214,
+   "graph_nofindings": 0.0
+  },
+  "class_sponsors_p3": {
+   "n": 8,
+   "graph": 0.733,
+   "graph_nofindings": 0.697
+  },
+  "class_trials": {
+   "n": 8,
+   "graph": 1.0,
+   "graph_nofindings": 1.0
+  },
+  "count_trials": {
+   "n": 24,
+   "graph": 0.917,
+   "graph_nofindings": 1.0
+  },
+  "lookup_label_ada": {
+   "n": 23,
+   "graph": 1.0,
+   "graph_nofindings": 1.0
+  },
+  "lookup_target": {
+   "n": 24,
+   "graph": 1.0,
+   "graph_nofindings": 1.0
+  },
+  "ALL": {
+   "n": 110,
+   "graph": 0.904,
+   "graph_nofindings": 0.908
+  }
+ },
+ "cost": {
+  "graph": {
+   "latency_s": 3.9,
+   "context_chars": 7532,
+   "tokens_in": 258884,
+   "tokens_out": 10402,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "graph_nofindings": {
+   "latency_s": 3.42,
+   "context_chars": 7513,
+   "tokens_in": 256566,
+   "tokens_out": 10523,
+   "errors": 0,
+   "served_by_other_model": 0
+  }
+ },
+ "tokens": {
+  "input": 515450,
+  "output": 20925,
+  "estimated_usd": 0.0
+ },
+ "comparisons": {},
+ "comparisons_excluding_count_trials": {},
+ "questions_excluding_count_trials": 86,
+ "table_scorer_v1": {
+  "class_conditions": {
+   "n": 8,
+   "graph": 0.972,
+   "graph_nofindings": 0.977
+  },
+  "class_cross_source": {
+   "n": 8,
+   "graph": 0.908,
+   "graph_nofindings": 0.933
+  },
+  "class_label_nab": {
+   "n": 7,
+   "graph": 0.357,
+   "graph_nofindings": 0.257
+  },
+  "class_sponsors_p3": {
+   "n": 8,
+   "graph": 0.733,
+   "graph_nofindings": 0.697
+  },
+  "class_trials": {
+   "n": 8,
+   "graph": 1.0,
+   "graph_nofindings": 1.0
+  },
+  "count_trials": {
+   "n": 24,
+   "graph": 0.917,
+   "graph_nofindings": 1.0
+  },
+  "lookup_label_ada": {
+   "n": 23,
+   "graph": 1.0,
+   "graph_nofindings": 1.0
+  },
+  "lookup_target": {
+   "n": 24,
+   "graph": 1.0,
+   "graph_nofindings": 1.0
+  },
+  "ALL": {
+   "n": 110,
+   "graph": 0.913,
+   "graph_nofindings": 0.924
+  }
+ }
+}

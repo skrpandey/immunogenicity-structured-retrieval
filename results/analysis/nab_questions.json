@@ -1,0 +1,169 @@
+[
+ {
+  "id": "class_label_nab:il17_inhibitor",
+  "reference": [
+   "bimekizumab",
+   "ixekizumab",
+   "secukinumab"
+  ],
+  "members": [
+   "secukinumab",
+   "ixekizumab",
+   "brodalumab",
+   "bimekizumab"
+  ],
+  "nab_figure_extracted": [
+   "secukinumab",
+   "ixekizumab",
+   "bimekizumab"
+  ],
+  "nab_in_context_filtered": [
+   "brodalumab",
+   "ixekizumab"
+  ],
+  "nab_in_context_cards_filtered": [
+   "ixekizumab"
+  ],
+  "nab_in_context_graph": [
+   "bimekizumab",
+   "ixekizumab"
+  ],
+  "graph_summary_chars": 1198
+ },
+ {
+  "id": "class_label_nab:il23_p19_inhibitor",
+  "reference": [
+   "guselkumab",
+   "risankizumab",
+   "tildrakizumab"
+  ],
+  "members": [
+   "guselkumab",
+   "risankizumab",
+   "tildrakizumab",
+   "mirikizumab"
+  ],
+  "nab_figure_extracted": [
+   "guselkumab",
+   "risankizumab",
+   "tildrakizumab"
+  ],
+  "nab_in_context_filtered": [],
+  "nab_in_context_cards_filtered": [],
+  "nab_in_context_graph": [
+   "guselkumab"
+  ],
+  "graph_summary_chars": 1178
+ },
+ {
+  "id": "class_label_nab:pd1_inhibitor",
+  "reference": [
+   "nivolumab",
+   "pembrolizumab"
+  ],
+  "members": [
+   "pembrolizumab",
+   "nivolumab",
+   "cemiplimab"
+  ],
+  "nab_figure_extracted": [],
+  "nab_in_context_filtered": [
+   "nivolumab"
+  ],
+  "nab_in_context_cards_filtered": [
+   "nivolumab"
+  ],
+  "nab_in_context_graph": [],
+  "graph_summary_chars": 4286
+ },
+ {
+  "id": "class_label_nab:pdl1_inhibitor",
+  "reference": [
+   "atezolizumab",
+   "avelumab",
+   "durvalumab"
+  ],
+  "members": [
+   "atezolizumab",
+   "durvalumab",
+   "avelumab"
+  ],
+  "nab_figure_extracted": [
+   "atezolizumab"
+  ],
+  "nab_in_context_filtered": [],
+  "nab_in_context_cards_filtered": [],
+  "nab_in_context_graph": [
+   "atezolizumab"
+  ],
+  "graph_summary_chars": 3363
+ },
+ {
+  "id": "class_label_nab:integrin_inhibitor",
+  "reference": [
+   "vedolizumab"
+  ],
+  "members": [
+   "vedolizumab",
+   "natalizumab"
+  ],
+  "nab_figure_extracted": [
+   "natalizumab"
+  ],
+  "nab_in_context_filtered": [],
+  "nab_in_context_cards_filtered": [],
+  "nab_in_context_graph": [
+   "natalizumab"
+  ],
+  "graph_summary_chars": 595
+ },
+ {
+  "id": "class_label_nab:cd20_antibody",
+  "reference": [
+   "ocrelizumab"
+  ],
+  "members": [
+   "rituximab",
+   "ocrelizumab",
+   "ofatumumab"
+  ],
+  "nab_figure_extracted": [
+   "ocrelizumab"
+  ],
+  "nab_in_context_filtered": [
+   "ocrelizumab",
+   "ofatumumab"
+  ],
+  "nab_in_context_cards_filtered": [
+   "ocrelizumab",
+   "ofatumumab"
+  ],
+  "nab_in_context_graph": [],
+  "graph_summary_chars": 4347
+ },
+ {
+  "id": "class_label_nab:adc",
+  "reference": [
+   "ado-trastuzumab emtansine",
+   "brentuximab vedotin",
+   "fam-trastuzumab deruxtecan"
+  ],
+  "members": [
+   "ado-trastuzumab emtansine",
+   "fam-trastuzumab deruxtecan",
+   "brentuximab vedotin",
+   "enfortumab vedotin"
+  ],
+  "nab_figure_extracted": [
+   "fam-trastuzumab deruxtecan"
+  ],
+  "nab_in_context_filtered": [
+   "fam-trastuzumab deruxtecan"
+  ],
+  "nab_in_context_cards_filtered": [
+   "fam-trastuzumab deruxtecan"
+  ],
+  "nab_in_context_graph": [],
+  "graph_summary_chars": 2996
+ }
+]
