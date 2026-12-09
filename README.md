@@ -1,7 +1,6 @@
-# Structured retrieval for LLM question answering in immunogenicity assessment
+# Structured retrieval for answering immunogenicity questions with large language models
 
-Data and analysis scripts for the manuscript "Evaluating Structured Retrieval for LLM-Based Question Answering
-in Immunogenicity Assessment".
+Data and analysis scripts for the manuscript "Evaluating Structured Retrieval for Answering Immunogenicity Questions with Large Language Models".
 
 | Folder | Contents |
 |---|---|
@@ -23,7 +22,7 @@ Run names: `r2-llama8b-*` Llama 3.1 8B, `r2-gptoss120b-*` gpt-oss-120b. Method n
 facts, `cypher` LLM-generated queries, `graphrag` queries with graph facts,
 `graph_nofindings` graph facts without the LLM-extracted findings.
 
-Source documents (DailyMed, ClinicalTrials.gov, Europe PMC; retrieved 6 December 2026) are not redistributed;
+Source documents (DailyMed, ClinicalTrials.gov, Europe PMC) are not redistributed;
 `data/source_manifest.jsonl` identifies each record. The retrieval and graph-building code will be released here on acceptance of the manuscript.
 
 Code: MIT licence.
