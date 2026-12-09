@@ -1,0 +1,46 @@
+{
+ "auditor": "bedrock:openai.gpt-oss-120b-1:0",
+ "rubric": "7b529b7caf46",
+ "findings_audited": 107,
+ "every_field_supported": 30,
+ "by_field": {
+  "drug": {
+   "supported": 102,
+   "not_supported": 5
+  },
+  "population": {
+   "supported": 93,
+   "not_supported": 9,
+   "partly": 4
+  },
+  "ada_pct": {
+   "supported": 84,
+   "partly": 13,
+   "not_supported": 1
+  },
+  "nab_pct": {
+   "partly": 5,
+   "supported": 14,
+   "not_supported": 3
+  },
+  "nab_basis": {
+   "not_supported": 8,
+   "supported": 14
+  },
+  "effect_on_pk": {
+   "not_supported": 34,
+   "supported": 45,
+   "partly": 3
+  },
+  "effect_on_efficacy": {
+   "not_supported": 24,
+   "supported": 35
+  },
+  "effect_on_safety": {
+   "supported": 40,
+   "partly": 1,
+   "not_supported": 23
+  }
+ },
+ "note": "model audit against the source passage; not expert validation"
+}

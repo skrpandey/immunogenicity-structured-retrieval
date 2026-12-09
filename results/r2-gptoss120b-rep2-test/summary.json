@@ -1,0 +1,598 @@
+{
+ "split": "test",
+ "questions": 110,
+ "llm": "bedrock:openai.gpt-oss-120b-1:0",
+ "scorer": 2,
+ "drug_classes": 8,
+ "context_chars_budget": 8000,
+ "table": {
+  "class_conditions": {
+   "n": 8,
+   "vector": 0.179,
+   "hybrid": 0.253,
+   "hybrid_long": 0.293,
+   "filtered": 0.251,
+   "cards": 0.386,
+   "cards_filtered": 0.426,
+   "graph": 0.998,
+   "cypher": 0.946,
+   "graphrag": 0.948
+  },
+  "class_cross_source": {
+   "n": 8,
+   "vector": 0.062,
+   "hybrid": 0.0,
+   "hybrid_long": 0.188,
+   "filtered": 0.25,
+   "cards": 0.982,
+   "cards_filtered": 0.982,
+   "graph": 1.0,
+   "cypher": 0.5,
+   "graphrag": 1.0
+  },
+  "class_label_nab": {
+   "n": 7,
+   "vector": 0.0,
+   "hybrid": 0.177,
+   "hybrid_long": 0.289,
+   "filtered": 0.262,
+   "cards": 0.095,
+   "cards_filtered": 0.384,
+   "graph": 0.308,
+   "cypher": 0.571,
+   "graphrag": 0.4
+  },
+  "class_sponsors_p3": {
+   "n": 8,
+   "vector": 0.081,
+   "hybrid": 0.04,
+   "hybrid_long": 0.106,
+   "filtered": 0.235,
+   "cards": 0.917,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "class_trials": {
+   "n": 8,
+   "vector": 0.237,
+   "hybrid": 0.163,
+   "hybrid_long": 0.388,
+   "filtered": 0.671,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "count_trials": {
+   "n": 24,
+   "vector": 0.0,
+   "hybrid": 0.0,
+   "hybrid_long": 0.0,
+   "filtered": 0.0,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 0.958,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "lookup_label_ada": {
+   "n": 23,
+   "vector": 1.0,
+   "hybrid": 1.0,
+   "hybrid_long": 0.957,
+   "filtered": 1.0,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 0.826,
+   "graphrag": 1.0
+  },
+  "lookup_target": {
+   "n": 24,
+   "vector": 1.0,
+   "hybrid": 0.958,
+   "hybrid_long": 1.0,
+   "filtered": 1.0,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "ALL": {
+   "n": 110,
+   "vector": 0.468,
+   "hybrid": 0.463,
+   "hybrid_long": 0.507,
+   "filtered": 0.546,
+   "cards": 0.89,
+   "cards_filtered": 0.918,
+   "graph": 0.947,
+   "cypher": 0.896,
+   "graphrag": 0.958
+  }
+ },
+ "cost": {
+  "vector": {
+   "latency_s": 1.72,
+   "context_chars": 7526,
+   "tokens_in": 238879,
+   "tokens_out": 35749,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "hybrid": {
+   "latency_s": 1.79,
+   "context_chars": 7482,
+   "tokens_in": 236299,
+   "tokens_out": 35696,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "hybrid_long": {
+   "latency_s": 2.42,
+   "context_chars": 23565,
+   "tokens_in": 690604,
+   "tokens_out": 54324,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "filtered": {
+   "latency_s": 1.79,
+   "context_chars": 7530,
+   "tokens_in": 238809,
+   "tokens_out": 36357,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "cards": {
+   "latency_s": 1.36,
+   "context_chars": 7507,
+   "tokens_in": 245830,
+   "tokens_out": 25711,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "cards_filtered": {
+   "latency_s": 1.54,
+   "context_chars": 7503,
+   "tokens_in": 243913,
+   "tokens_out": 28690,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "graph": {
+   "latency_s": 1.62,
+   "context_chars": 7532,
+   "tokens_in": 256420,
+   "tokens_out": 32711,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "cypher": {
+   "latency_s": 2.58,
+   "context_chars": 371,
+   "tokens_in": 154512,
+   "tokens_out": 53745,
+   "errors": 0,
+   "served_by_other_model": 0
+  },
+  "graphrag": {
+   "latency_s": 1.6,
+   "context_chars": 7508,
+   "tokens_in": 256666,
+   "tokens_out": 33045,
+   "errors": 0,
+   "served_by_other_model": 0
+  }
+ },
+ "tokens": {
+  "input": 2561932,
+  "output": 336028,
+  "estimated_usd": 0.5859
+ },
+ "comparisons": {
+  "graphrag - vector": {
+   "mean": 0.49,
+   "ci95": [
+    0.399,
+    0.577
+   ],
+   "ci95_by_class": [
+    0.456,
+    0.538
+   ]
+  },
+  "graphrag - hybrid": {
+   "mean": 0.496,
+   "ci95": [
+    0.406,
+    0.584
+   ],
+   "ci95_by_class": [
+    0.447,
+    0.545
+   ]
+  },
+  "graphrag - hybrid_long": {
+   "mean": 0.451,
+   "ci95": [
+    0.358,
+    0.538
+   ],
+   "ci95_by_class": [
+    0.393,
+    0.51
+   ]
+  },
+  "graphrag - filtered": {
+   "mean": 0.412,
+   "ci95": [
+    0.326,
+    0.498
+   ],
+   "ci95_by_class": [
+    0.373,
+    0.442
+   ]
+  },
+  "graphrag - cards": {
+   "mean": 0.068,
+   "ci95": [
+    0.026,
+    0.114
+   ],
+   "ci95_by_class": [
+    0.039,
+    0.094
+   ]
+  },
+  "graphrag - cards_filtered": {
+   "mean": 0.04,
+   "ci95": [
+    0.007,
+    0.077
+   ],
+   "ci95_by_class": [
+    0.014,
+    0.065
+   ]
+  },
+  "graph - vector": {
+   "mean": 0.479,
+   "ci95": [
+    0.388,
+    0.566
+   ],
+   "ci95_by_class": [
+    0.438,
+    0.532
+   ]
+  },
+  "graph - hybrid": {
+   "mean": 0.484,
+   "ci95": [
+    0.392,
+    0.574
+   ],
+   "ci95_by_class": [
+    0.441,
+    0.533
+   ]
+  },
+  "graph - hybrid_long": {
+   "mean": 0.439,
+   "ci95": [
+    0.35,
+    0.525
+   ],
+   "ci95_by_class": [
+    0.387,
+    0.499
+   ]
+  },
+  "graph - filtered": {
+   "mean": 0.4,
+   "ci95": [
+    0.309,
+    0.488
+   ],
+   "ci95_by_class": [
+    0.346,
+    0.443
+   ]
+  },
+  "graph - cards": {
+   "mean": 0.056,
+   "ci95": [
+    0.009,
+    0.105
+   ],
+   "ci95_by_class": [
+    0.029,
+    0.083
+   ]
+  },
+  "graph - cards_filtered": {
+   "mean": 0.029,
+   "ci95": [
+    -0.016,
+    0.076
+   ],
+   "ci95_by_class": [
+    -0.005,
+    0.065
+   ]
+  },
+  "graphrag - graph": {
+   "mean": 0.011,
+   "ci95": [
+    -0.014,
+    0.044
+   ],
+   "ci95_by_class": [
+    -0.02,
+    0.053
+   ]
+  }
+ },
+ "comparisons_excluding_count_trials": {
+  "graphrag - vector": {
+   "mean": 0.348,
+   "ci95": [
+    0.259,
+    0.443
+   ],
+   "ci95_by_class": [
+    0.298,
+    0.42
+   ]
+  },
+  "graphrag - hybrid": {
+   "mean": 0.355,
+   "ci95": [
+    0.262,
+    0.453
+   ],
+   "ci95_by_class": [
+    0.292,
+    0.426
+   ]
+  },
+  "graphrag - hybrid_long": {
+   "mean": 0.297,
+   "ci95": [
+    0.21,
+    0.39
+   ],
+   "ci95_by_class": [
+    0.222,
+    0.382
+   ]
+  },
+  "graphrag - filtered": {
+   "mean": 0.248,
+   "ci95": [
+    0.168,
+    0.331
+   ],
+   "ci95_by_class": [
+    0.211,
+    0.279
+   ]
+  },
+  "graphrag - cards": {
+   "mean": 0.087,
+   "ci95": [
+    0.033,
+    0.145
+   ],
+   "ci95_by_class": [
+    0.05,
+    0.121
+   ]
+  },
+  "graphrag - cards_filtered": {
+   "mean": 0.051,
+   "ci95": [
+    0.009,
+    0.098
+   ],
+   "ci95_by_class": [
+    0.018,
+    0.083
+   ]
+  },
+  "graph - vector": {
+   "mean": 0.345,
+   "ci95": [
+    0.253,
+    0.439
+   ],
+   "ci95_by_class": [
+    0.301,
+    0.415
+   ]
+  },
+  "graph - hybrid": {
+   "mean": 0.352,
+   "ci95": [
+    0.257,
+    0.449
+   ],
+   "ci95_by_class": [
+    0.299,
+    0.419
+   ]
+  },
+  "graph - hybrid_long": {
+   "mean": 0.295,
+   "ci95": [
+    0.206,
+    0.386
+   ],
+   "ci95_by_class": [
+    0.234,
+    0.374
+   ]
+  },
+  "graph - filtered": {
+   "mean": 0.245,
+   "ci95": [
+    0.158,
+    0.332
+   ],
+   "ci95_by_class": [
+    0.203,
+    0.282
+   ]
+  },
+  "graph - cards": {
+   "mean": 0.084,
+   "ci95": [
+    0.029,
+    0.142
+   ],
+   "ci95_by_class": [
+    0.056,
+    0.11
+   ]
+  },
+  "graph - cards_filtered": {
+   "mean": 0.049,
+   "ci95": [
+    -0.004,
+    0.105
+   ],
+   "ci95_by_class": [
+    0.016,
+    0.086
+   ]
+  },
+  "graphrag - graph": {
+   "mean": 0.003,
+   "ci95": [
+    -0.025,
+    0.035
+   ],
+   "ci95_by_class": [
+    -0.026,
+    0.035
+   ]
+  }
+ },
+ "questions_excluding_count_trials": 86,
+ "table_scorer_v1": {
+  "class_conditions": {
+   "n": 8,
+   "vector": 0.179,
+   "hybrid": 0.253,
+   "hybrid_long": 0.293,
+   "filtered": 0.251,
+   "cards": 0.386,
+   "cards_filtered": 0.426,
+   "graph": 0.998,
+   "cypher": 0.946,
+   "graphrag": 0.948
+  },
+  "class_cross_source": {
+   "n": 8,
+   "vector": 0.062,
+   "hybrid": 0.0,
+   "hybrid_long": 0.188,
+   "filtered": 0.333,
+   "cards": 0.982,
+   "cards_filtered": 0.982,
+   "graph": 1.0,
+   "cypher": 0.5,
+   "graphrag": 1.0
+  },
+  "class_label_nab": {
+   "n": 7,
+   "vector": 0.143,
+   "hybrid": 0.177,
+   "hybrid_long": 0.289,
+   "filtered": 0.262,
+   "cards": 0.095,
+   "cards_filtered": 0.384,
+   "graph": 0.308,
+   "cypher": 0.571,
+   "graphrag": 0.4
+  },
+  "class_sponsors_p3": {
+   "n": 8,
+   "vector": 0.081,
+   "hybrid": 0.04,
+   "hybrid_long": 0.106,
+   "filtered": 0.235,
+   "cards": 0.917,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "class_trials": {
+   "n": 8,
+   "vector": 0.237,
+   "hybrid": 0.163,
+   "hybrid_long": 0.388,
+   "filtered": 0.671,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "count_trials": {
+   "n": 24,
+   "vector": 0.0,
+   "hybrid": 0.0,
+   "hybrid_long": 0.0,
+   "filtered": 0.0,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 0.958,
+   "cypher": 1.0,
+   "graphrag": 1.0
+  },
+  "lookup_label_ada": {
+   "n": 23,
+   "vector": 1.0,
+   "hybrid": 1.0,
+   "hybrid_long": 0.957,
+   "filtered": 1.0,
+   "cards": 1.0,
+   "cards_filtered": 1.0,
+   "graph": 1.0,
+   "cypher": 0.826,
+   "graphrag": 1.0
+  },
+  "lookup_target": {
+   "n": 24,
+   "vector": 0.542,
+   "hybrid": 0.5,
+   "hybrid_long": 0.542,
+   "filtered": 0.542,
+   "cards": 0.542,
+   "cards_filtered": 0.542,
+   "graph": 0.542,
+   "cypher": 0.542,
+   "graphrag": 0.542
+  },
+  "ALL": {
+   "n": 110,
+   "vector": 0.377,
+   "hybrid": 0.363,
+   "hybrid_long": 0.407,
+   "filtered": 0.452,
+   "cards": 0.79,
+   "cards_filtered": 0.818,
+   "graph": 0.847,
+   "cypher": 0.796,
+   "graphrag": 0.858
+  }
+ }
+}

@@ -1,0 +1,7 @@
+Reword the question so that it asks exactly the same thing in different words and a
+different sentence structure, as a scientist might ask it. Rules:
+- Keep every drug name, brand name, drug class name and target name exactly as written.
+- Keep every restriction (for example "in this corpus", "Phase 3", "US label", "open-access paper",
+  "anti-drug antibody outcome"); you may express it in other words, but do not drop or add one.
+- Do not answer the question and do not add explanations.
+Return only a JSON object: {"question": "<the reworded question>"}.

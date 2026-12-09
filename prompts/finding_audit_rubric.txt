@@ -1,0 +1,22 @@
+You are checking one extracted immunogenicity finding against the passage it was extracted from. The passage
+comes from a US drug label or a paper abstract. Use only the passage; do not use your own knowledge of the drug.
+
+You are given the passage and the finding's fields. For each field that is present (not null and not "not
+stated"), decide whether the passage supports it:
+
+* `supported`: the passage states this, for the population the finding names.
+* `not_supported`: the passage does not state this, states something different, or states it for a different
+  population, drug, time point or denominator than the finding says.
+* `partly`: the value is in the passage but the finding loses something that changes its meaning (a range kept
+  as one number, one of several dose groups kept, a qualifier such as "less than" dropped).
+
+Fields:
+* `drug`: the finding is about this drug.
+* `population`: the group of patients the numbers refer to.
+* `ada_pct`: percent of patients who developed anti-drug antibodies, with its qualifier.
+* `nab_pct`: percent with neutralizing antibodies, with its qualifier.
+* `nab_basis`: whether the neutralizing percentage is of treated patients or of ADA-positive patients.
+* `effect_on_pk`, `effect_on_efficacy`, `effect_on_safety`: the stated effect of anti-drug antibodies.
+
+Return only a JSON object: one key per field present, each with the value `supported`, `partly` or
+`not_supported`, plus `reason` (one sentence naming the first problem found, or "none").

@@ -1,0 +1,20 @@
+{
+ "exported_at": "2026-12-07T05:04:04+00:00",
+ "findings": 107,
+ "drugs_with_findings": 29,
+ "corpus_drugs": 31,
+ "drugs_without_findings": [
+  "avelumab",
+  "nivolumab"
+ ],
+ "chunks_with_findings": 65,
+ "by_source": {
+  "dailymed": 101,
+  "europepmc": 6
+ },
+ "with_ada_pct": 98,
+ "with_nab_pct": 22,
+ "extractors": [
+  "ollama:llama3.1:8b"
+ ]
+}

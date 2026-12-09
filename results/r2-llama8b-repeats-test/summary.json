@@ -1,0 +1,314 @@
+{
+ "runs": {
+  "r2-llama8b-test": {
+   "llm": "ollama:llama3.1:8b",
+   "scorer": 2,
+   "seed": "7 (default)",
+   "split": "test",
+   "questions": 110
+  },
+  "r2-llama8b-seed8-test": {
+   "llm": "ollama:llama3.1:8b",
+   "scorer": 2,
+   "seed": 8,
+   "split": "test",
+   "questions": 110
+  },
+  "r2-llama8b-seed9-test": {
+   "llm": "ollama:llama3.1:8b",
+   "scorer": 2,
+   "seed": 9,
+   "split": "test",
+   "questions": 110
+  }
+ },
+ "questions": 110,
+ "modes": [
+  "vector",
+  "hybrid",
+  "hybrid_long",
+  "filtered",
+  "cards",
+  "cards_filtered",
+  "graph",
+  "cypher",
+  "graphrag"
+ ],
+ "per_mode": {
+  "vector": {
+   "mean_by_run": [
+    0.512,
+    0.511,
+    0.512
+   ],
+   "mean": 0.512,
+   "sd": 0.001,
+   "range": 0.001,
+   "answers_identical_in_all_runs": 61,
+   "questions_with_score_change": 7,
+   "largest_question_score_change": 0.4
+  },
+  "hybrid": {
+   "mean_by_run": [
+    0.536,
+    0.518,
+    0.536
+   ],
+   "mean": 0.53,
+   "sd": 0.01,
+   "range": 0.018,
+   "answers_identical_in_all_runs": 57,
+   "questions_with_score_change": 10,
+   "largest_question_score_change": 0.8
+  },
+  "hybrid_long": {
+   "mean_by_run": [
+    0.518,
+    0.518,
+    0.519
+   ],
+   "mean": 0.518,
+   "sd": 0.0,
+   "range": 0.001,
+   "answers_identical_in_all_runs": 108,
+   "questions_with_score_change": 1,
+   "largest_question_score_change": 0.083
+  },
+  "filtered": {
+   "mean_by_run": [
+    0.607,
+    0.599,
+    0.607
+   ],
+   "mean": 0.604,
+   "sd": 0.004,
+   "range": 0.007,
+   "answers_identical_in_all_runs": 59,
+   "questions_with_score_change": 12,
+   "largest_question_score_change": 0.333
+  },
+  "cards": {
+   "mean_by_run": [
+    0.82,
+    0.82,
+    0.82
+   ],
+   "mean": 0.82,
+   "sd": 0.0,
+   "range": 0.0,
+   "answers_identical_in_all_runs": 75,
+   "questions_with_score_change": 6,
+   "largest_question_score_change": 1.0
+  },
+  "cards_filtered": {
+   "mean_by_run": [
+    0.889,
+    0.882,
+    0.889
+   ],
+   "mean": 0.886,
+   "sd": 0.004,
+   "range": 0.007,
+   "answers_identical_in_all_runs": 82,
+   "questions_with_score_change": 3,
+   "largest_question_score_change": 0.5
+  },
+  "graph": {
+   "mean_by_run": [
+    0.903,
+    0.904,
+    0.903
+   ],
+   "mean": 0.904,
+   "sd": 0.0,
+   "range": 0.0,
+   "answers_identical_in_all_runs": 77,
+   "questions_with_score_change": 6,
+   "largest_question_score_change": 0.29
+  },
+  "cypher": {
+   "mean_by_run": [
+    0.435,
+    0.437,
+    0.435
+   ],
+   "mean": 0.435,
+   "sd": 0.001,
+   "range": 0.003,
+   "answers_identical_in_all_runs": 84,
+   "questions_with_score_change": 4,
+   "largest_question_score_change": 1.0
+  },
+  "graphrag": {
+   "mean_by_run": [
+    0.855,
+    0.858,
+    0.855
+   ],
+   "mean": 0.856,
+   "sd": 0.001,
+   "range": 0.003,
+   "answers_identical_in_all_runs": 66,
+   "questions_with_score_change": 6,
+   "largest_question_score_change": 1.0
+  }
+ },
+ "comparisons": {
+  "graph - filtered": {
+   "by_run": [
+    {
+     "mean": 0.297,
+     "ci95": [
+      0.212,
+      0.381
+     ]
+    },
+    {
+     "mean": 0.305,
+     "ci95": [
+      0.219,
+      0.39
+     ]
+    },
+    {
+     "mean": 0.297,
+     "ci95": [
+      0.212,
+      0.381
+     ]
+    }
+   ],
+   "range_of_means": 0.008
+  },
+  "graphrag - filtered": {
+   "by_run": [
+    {
+     "mean": 0.248,
+     "ci95": [
+      0.166,
+      0.332
+     ]
+    },
+    {
+     "mean": 0.258,
+     "ci95": [
+      0.178,
+      0.34
+     ]
+    },
+    {
+     "mean": 0.248,
+     "ci95": [
+      0.166,
+      0.332
+     ]
+    }
+   ],
+   "range_of_means": 0.01
+  },
+  "graph - cards_filtered": {
+   "by_run": [
+    {
+     "mean": 0.015,
+     "ci95": [
+      -0.045,
+      0.075
+     ]
+    },
+    {
+     "mean": 0.022,
+     "ci95": [
+      -0.036,
+      0.081
+     ]
+    },
+    {
+     "mean": 0.015,
+     "ci95": [
+      -0.045,
+      0.075
+     ]
+    }
+   ],
+   "range_of_means": 0.007
+  },
+  "graph - cards": {
+   "by_run": [
+    {
+     "mean": 0.084,
+     "ci95": [
+      0.023,
+      0.146
+     ]
+    },
+    {
+     "mean": 0.084,
+     "ci95": [
+      0.019,
+      0.149
+     ]
+    },
+    {
+     "mean": 0.084,
+     "ci95": [
+      0.023,
+      0.146
+     ]
+    }
+   ],
+   "range_of_means": 0.0
+  },
+  "graphrag - graph": {
+   "by_run": [
+    {
+     "mean": -0.048,
+     "ci95": [
+      -0.097,
+      -0.003
+     ]
+    },
+    {
+     "mean": -0.046,
+     "ci95": [
+      -0.095,
+      -0.002
+     ]
+    },
+    {
+     "mean": -0.048,
+     "ci95": [
+      -0.097,
+      -0.003
+     ]
+    }
+   ],
+   "range_of_means": 0.002
+  },
+  "cards_filtered - filtered": {
+   "by_run": [
+    {
+     "mean": 0.282,
+     "ci95": [
+      0.204,
+      0.364
+     ]
+    },
+    {
+     "mean": 0.283,
+     "ci95": [
+      0.202,
+      0.366
+     ]
+    },
+    {
+     "mean": 0.282,
+     "ci95": [
+      0.204,
+      0.364
+     ]
+    }
+   ],
+   "range_of_means": 0.001
+  }
+ }
+}

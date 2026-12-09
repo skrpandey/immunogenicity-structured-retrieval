@@ -1,0 +1,111 @@
+{
+ "judge": "bedrock:openai.gpt-oss-120b-1:0",
+ "rubric": "eb7a145ed3a7",
+ "answers_judged": 279,
+ "questions_complete": 31,
+ "table": {
+  "vector": {
+   "n": 31,
+   "judge": 0.499,
+   "string": 0.558
+  },
+  "hybrid": {
+   "n": 31,
+   "judge": 0.535,
+   "string": 0.566
+  },
+  "hybrid_long": {
+   "n": 31,
+   "judge": 0.597,
+   "string": 0.558
+  },
+  "filtered": {
+   "n": 31,
+   "judge": 0.565,
+   "string": 0.592
+  },
+  "cards": {
+   "n": 31,
+   "judge": 0.807,
+   "string": 0.834
+  },
+  "cards_filtered": {
+   "n": 31,
+   "judge": 0.75,
+   "string": 0.814
+  },
+  "graph": {
+   "n": 31,
+   "judge": 0.862,
+   "string": 0.906
+  },
+  "cypher": {
+   "n": 31,
+   "judge": 0.344,
+   "string": 0.346
+  },
+  "graphrag": {
+   "n": 31,
+   "judge": 0.767,
+   "string": 0.832
+  }
+ },
+ "agreement_with_string_scorer": {
+  "answers": 279,
+  "both_fully_correct_or_both_not": 0.939,
+  "cohen_kappa_fully_correct": 0.875,
+  "string_correct_judge_not": 13,
+  "judge_correct_string_not": 4
+ },
+ "comparisons_judge": {
+  "graphrag - filtered": {
+   "mean": 0.202,
+   "ci95": [
+    0.028,
+    0.379
+   ],
+   "ci95_by_class": [
+    0.17,
+    0.259
+   ]
+  },
+  "graphrag - cards_filtered": {
+   "mean": 0.017,
+   "ci95": [
+    -0.141,
+    0.175
+   ],
+   "ci95_by_class": [
+    -0.061,
+    0.06
+   ]
+  },
+  "graphrag - hybrid": {
+   "mean": 0.231,
+   "ci95": [
+    0.037,
+    0.42
+   ],
+   "ci95_by_class": [
+    0.188,
+    0.311
+   ]
+  },
+  "graphrag - graph": {
+   "mean": -0.095,
+   "ci95": [
+    -0.217,
+    0.0
+   ],
+   "ci95_by_class": [
+    -0.098,
+    -0.091
+   ]
+  }
+ },
+ "tokens": {
+  "input": 244416,
+  "output": 97082,
+  "estimated_usd": 0.0949
+ }
+}
