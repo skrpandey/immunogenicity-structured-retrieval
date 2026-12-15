@@ -46,15 +46,4 @@ assay_formats:
   lc_ms:             {name: "LC-MS/MS", patterns: ["LC-MS/MS", "LC–MS/MS", "liquid chromatography[- ]tandem mass", "\\bLC-MS\\b"]}
   homogeneous_mobility: {name: "Homogeneous mobility shift assay", patterns: ["homogeneous mobility shift", "\\bHMSA\\b"]}
 
-# Words that mark an outcome measure as an immunogenicity (anti-drug antibody) outcome.
-# The drug's own names are added per drug ("anti-pembrolizumab antibodies").
-immunogenicity_outcome_patterns:
-  - "anti-?drug antibod"
-  - "antidrug antibod"
-  - "\\bADAs?\\b"
-  - "immunogenicity"
-  - "neutrali[sz]ing antibod"
-  - "\\bNAbs?\\b"
-  - "anti-?therapeutic antibod"
-  - "\\bHACA\\b|\\bHAHA\\b|\\bHAMA\\b"
-  - "human anti-(?:chimeric|human|mouse) antibod"
+# What counts as an anti-drug antibody outcome measure: data/ada_outcomes.yaml.

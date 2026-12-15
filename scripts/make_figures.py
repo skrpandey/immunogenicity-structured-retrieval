@@ -1,4 +1,5 @@
-"""Draw Figures 1-4 of the paper from the stored results."""
+"""Draw Figures 1-3 of the paper from the stored results."""
+import csv
 import json
 import re
 from pathlib import Path
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "results"
 OUT = ROOT / "figures"
 GRID = "#e7e7e7"
-RUNS = {"Llama 3.1 8B (local)": "r2-llama8b-test", "gpt-oss-120b": "r2-gptoss120b-test"}
+RUNS = {"Llama 3.1 8B (local)": "r3-llama8b-test", "gpt-oss-120b": "r3-gptoss120b-test"}
 
 
 def _save(fig, name: str) -> None:
@@ -44,7 +45,7 @@ def _style() -> None:
 def fig1_design() -> None:
     """Figure 1: study design."""
     from matplotlib.patches import FancyBboxPatch
-    n_test = json.loads((EVAL / "r2-llama8b-test" / "summary.json").read_text())["questions"]
+    n_test = json.loads((EVAL / "r3-llama8b-test" / "summary.json").read_text())["questions"]
     n_dev = json.loads((EVAL / "r2-llama8b-dev" / "summary.json").read_text())["questions"]
     _style()
     fig, ax = plt.subplots(figsize=(7.0, 4.1))
@@ -63,7 +64,7 @@ def fig1_design() -> None:
 
     box(2, 50, 66, 10, "Public source corpus: 31 biologics",
         "31 US labels  •  972 trial records  •  67 abstracts  •  10,320 passages")
-    box(74, 50, 24, 10, "Reference answers", "computed by code from\nthe source records")
+    box(74, 50, 24, 10, "Reference answers", "counts and lists computed;\nlabel percentages read")
     box(2, 30, 20.5, 14, "Passage retrieval", "four methods\noriginal source\npassages")
     box(24.75, 30, 20.5, 14, "Fact-card retrieval", "two methods\nstructured summaries\nindexed as text",
         edge=CARD, fill="#eaf4f1")
@@ -94,7 +95,7 @@ def _panel_axes(ax) -> None:
 
 def fig2_categories() -> None:
     """Figure 2: mean score by question category (A) and question type (B)."""
-    cats = json.loads((EVAL / "r2-categories-test" / "summary.json").read_text())["runs"]
+    cats = json.loads((EVAL / "r3-categories-test" / "summary.json").read_text())["runs"]
     tables = {name: json.loads((EVAL / run / "summary.json").read_text())["table"] for name, run in RUNS.items()}
     _style()
     fig = plt.figure(figsize=(7.0, 7.4))
@@ -151,9 +152,11 @@ def fig2_categories() -> None:
 
 
 def fig3_worked_example() -> None:
-    """Figure 3: the counting question with the median reference count, answered by three methods."""
+    """Figure 3: the counting question with the median reference count (first drug alphabetically), answered by three methods."""
     from matplotlib.patches import FancyBboxPatch, Rectangle
-    qid = "count:brentuximab vedotin"
+    qid = "count:ado-trastuzumab emtansine"
+    with (ROOT / "audit" / "trial_outcomes.csv").open() as f:
+        total = sum(r["drug"] == qid.split(":", 1)[1] for r in csv.DictReader(f))
     q = next(json.loads(line) for line in (ROOT / "data" / "questions.jsonl").read_text().splitlines()
              if json.loads(line)["id"] == qid)
     evidence = [e.split(":", 1)[1] for e in q["evidence"]]
@@ -189,14 +192,14 @@ def fig3_worked_example() -> None:
                 else "#4a5868")
         if mode == "filtered":
             for i, on in enumerate(lit):
-                cx, cy = 24 + (i % 7) * 3.3, y + 5.2 - (i // 7) * 3.6
+                cx, cy = 24 + (i % 7) * 3.3, y + 4.0 - (i // 7) * 3.6
                 ax.add_patch(Rectangle((cx, cy), 2.6, 2.8, fc=PASS if on else "white", ec=PASS, lw=0.8))
             ax.text(48.5, y + 3.6, f"passages from {sum(lit)} of the\n{len(lit)} trial records and the label",
                     fontsize=7.0, va="center", linespacing=1.3)
         else:
             ax.add_patch(FancyBboxPatch((24, y + 0.6), 22.5, 6.0, boxstyle="round,pad=0,rounding_size=0.6",
                                         fc="white", ec=colour, lw=1.1))
-            ax.text(35.25, y + 3.6, f"“{q['gold']} trials involve it, {q['gold']} of\nthem with an ADA outcome”",
+            ax.text(35.25, y + 3.6, f"“{total} trials involve it, {q['gold']} of\nthem with an ADA outcome”",
                     fontsize=6.7, ha="center", va="center", linespacing=1.25)
             ax.text(48.5, y + 3.6, "fact card, then passages" if mode == "cards_filtered"
                     else "read from the graph, then trial\nrecords and passages", fontsize=7.0, va="center",
@@ -210,77 +213,7 @@ def fig3_worked_example() -> None:
     _save(fig, "fig3-worked-example")
 
 
-def fig4_extraction() -> None:
-    """Figure 4: extraction checks (A) and field-level audit (B)."""
-    xdir = ROOT / "extraction"
-    p = json.loads((xdir / "passes.jsonl").read_text().splitlines()[0])
-    audit = json.loads((xdir / "audit_summary.json").read_text())["by_field"]
-    br = p["by_reason"]
-    dropped = sum(v for k, v in br.items() if k.startswith("kept ("))
-    unsupported = sum(v for k, v in br.items() if "not supported by the quote" in k)
-    segs = [("Accepted", p["kept"], CARD),
-            ("Quote not in source", br["quote not in source"], "#c44e1c"),
-            ("No ADA or NAb percentage", br["no ADA or NAb number"], "#e08a5a"),
-            ("Drug outside corpus", br["drug not in corpus"], "#eab394"),
-            ("Unsupported numbers", unsupported, "#f3d4c2")]
-    assert sum(n for _l, n, _c in segs) == p["proposed"]
-    _style()
-    fig = plt.figure(figsize=(7.0, 5.0))
-    gs = fig.add_gridspec(2, 1, height_ratios=[0.8, 2.0], hspace=0.7, left=0.2, right=0.9, top=0.84, bottom=0.08)
-    ax = fig.add_subplot(gs[0])
-    left = 0
-    for label, n, colour in segs:
-        ax.barh(0, n, left=left, color=colour, height=0.55, edgecolor="white", lw=0.8)
-        if n >= 20:
-            ax.text(left + n / 2, 0, str(n), ha="center", va="center", fontsize=7.4,
-                    color="white" if colour in (CARD, "#c44e1c") else NAVY, fontweight="bold")
-        left += n
-    ax.set_xlim(0, p["proposed"]); ax.set_ylim(-1.15, 0.5); ax.set_yticks([0])
-    ax.set_yticklabels([f"Proposed findings\n(n = {p['proposed']})"])
-    ax.set_xticks([0, 50, 100, 150, p["proposed"]])
-    _panel_axes(ax); ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    handles = [plt.Rectangle((0, 0), 1, 1, fc=c) for _l, _n, c in segs]
-    ax.legend(handles, [f"{lab} ({n})" for lab, n, _c in segs], loc="lower center", bbox_to_anchor=(0.45, 1.25),
-              ncol=3, frameon=False, fontsize=6.9, handlelength=1.0, columnspacing=1.2)
-    dup = p["kept"] - p["new_findings"]
-    ax.annotate(f"{p['kept']} accepted \u2212 {dup} duplicates = {p['new_findings']} unique findings",
-                xy=(p["kept"] / 2, -0.29), xytext=(p["kept"] / 2, -0.78), ha="center", va="center", fontsize=7.0,
-                arrowprops={"arrowstyle": "-", "color": "#64748b", "lw": 0.8})
-    bx = fig.add_subplot(gs[1])
-    fields = [("drug", "Drug"), ("population", "Population"), ("ada_pct", "ADA percentage"),
-              ("nab_pct", "NAb percentage"), ("nab_basis", "NAb basis"), ("effect_on_pk", "Effect on PK"),
-              ("effect_on_efficacy", "Effect on efficacy"), ("effect_on_safety", "Effect on safety")]
-    for r, (key, _label) in enumerate(fields):
-        f = audit[key]
-        n = sum(f.values())
-        left = 0.0
-        for part, colour in (("supported", SUP), ("partly", PART), ("not_supported", NOTS)):
-            v = f.get(part, 0)
-            bx.barh(r, v / n, left=left, color=colour, height=0.62, edgecolor="white", lw=0.6)
-            if v / n >= 0.07:
-                bx.text(left + v / n / 2, r, str(v), ha="center", va="center", fontsize=6.8,
-                        color="white" if colour != PART else NAVY)
-            left += v / n
-        bx.text(1.015, r, f"n = {n}", va="center", fontsize=6.9, transform=bx.get_yaxis_transform())
-    bx.set_ylim(len(fields) - 0.5, -0.5); bx.set_yticks(range(len(fields)))
-    bx.set_yticklabels([label for _k, label in fields])
-    bx.set_xlim(0, 1); bx.set_xticks([0, 0.25, 0.5, 0.75, 1.0]); bx.set_xticklabels(["0", "25", "50", "75", "100"])
-    bx.set_xlabel("Share of populated fields (%)")
-    _panel_axes(bx); bx.tick_params(axis="y", length=0)
-    hs = [plt.Rectangle((0, 0), 1, 1, fc=c) for c in (SUP, PART, NOTS)]
-    bx.legend(hs, ["Supported by the source passage", "Partly supported", "Not supported"], loc="upper center",
-              bbox_to_anchor=(0.45, 1.11), ncol=3, frameon=False, fontsize=6.9, handlelength=1.0)
-    bx.text(0.0, 1.17, "Field support assessed by gpt-oss-120b (LLM-based assessment, not an expert review)",
-            transform=bx.transAxes, fontsize=7.2, style="italic", color="#5b6b7d")
-    fig.text(0.012, 0.955, "A", fontsize=11, fontweight="bold")
-    fig.text(0.012, 0.575, "B", fontsize=11, fontweight="bold")
-    _save(fig, "fig4-extraction")
-
-
-
-
 if __name__ == "__main__":
     fig1_design()
     fig2_categories()
     fig3_worked_example()
-    fig4_extraction()

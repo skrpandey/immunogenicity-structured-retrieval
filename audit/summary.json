@@ -1,0 +1,155 @@
+{
+ "labels": {
+  "evaluation_labels": 23,
+  "accepted_v1": 126,
+  "accepted_v2": 71,
+  "v1_wrong_by_category": {
+   "NAb": 38,
+   "other": 12,
+   "subset of ADA-positive": 6
+  },
+  "labels_with_wrong_values": 15,
+  "labels_with_nab_accepted": 12,
+  "missed_by_v1": [
+   "ustekinumab 6"
+  ]
+ },
+ "trials": {
+  "total": 972,
+  "counted_v1": 965,
+  "counted_v2": 933,
+  "removed_by_reason": {
+   "biomarker": 13,
+   "vaccine": 24,
+   "infection": 1
+  },
+  "added": 6
+ },
+ "attribution_evaluation_links": {
+  "links": 880,
+  "not stated": 245,
+  "named drug": 205,
+  "both": 188,
+  "other agent": 242
+ },
+ "attribution_by_drug": {
+  "ado-trastuzumab emtansine": {
+   "named drug": 3,
+   "not stated": 6,
+   "both": 3,
+   "other agent": 2
+  },
+  "atezolizumab": {
+   "named drug": 42,
+   "both": 35,
+   "other agent": 14,
+   "not stated": 15
+  },
+  "avelumab": {
+   "named drug": 22,
+   "other agent": 2,
+   "both": 7,
+   "not stated": 9
+  },
+  "bimekizumab": {
+   "named drug": 4,
+   "not stated": 2
+  },
+  "brentuximab vedotin": {
+   "named drug": 9,
+   "both": 1,
+   "not stated": 4
+  },
+  "brodalumab": {
+   "named drug": 1,
+   "not stated": 2
+  },
+  "cemiplimab": {
+   "both": 22,
+   "named drug": 5,
+   "not stated": 5,
+   "other agent": 9
+  },
+  "durvalumab": {
+   "named drug": 21,
+   "not stated": 14,
+   "both": 38,
+   "other agent": 12
+  },
+  "enfortumab vedotin": {
+   "not stated": 4,
+   "other agent": 8,
+   "both": 1
+  },
+  "fam-trastuzumab deruxtecan": {
+   "both": 6,
+   "not stated": 4,
+   "named drug": 2,
+   "other agent": 2
+  },
+  "guselkumab": {
+   "named drug": 9,
+   "both": 4,
+   "not stated": 3
+  },
+  "ixekizumab": {
+   "named drug": 5,
+   "not stated": 3
+  },
+  "mirikizumab": {
+   "not stated": 1
+  },
+  "natalizumab": {
+   "named drug": 3
+  },
+  "nivolumab": {
+   "not stated": 35,
+   "both": 26,
+   "named drug": 17,
+   "other agent": 31
+  },
+  "ocrelizumab": {
+   "named drug": 8,
+   "not stated": 8,
+   "both": 4
+  },
+  "ofatumumab": {
+   "named drug": 8,
+   "not stated": 3
+  },
+  "pembrolizumab": {
+   "other agent": 124,
+   "named drug": 19,
+   "both": 29,
+   "not stated": 58
+  },
+  "risankizumab": {
+   "not stated": 7
+  },
+  "rituximab": {
+   "not stated": 42,
+   "both": 9,
+   "other agent": 37,
+   "named drug": 9
+  },
+  "secukinumab": {
+   "not stated": 9,
+   "named drug": 11,
+   "both": 1
+  },
+  "tildrakizumab": {
+   "not stated": 2,
+   "named drug": 1
+  },
+  "ustekinumab": {
+   "named drug": 4,
+   "both": 2,
+   "not stated": 6,
+   "other agent": 1
+  },
+  "vedolizumab": {
+   "not stated": 3,
+   "named drug": 2
+  }
+ }
+}

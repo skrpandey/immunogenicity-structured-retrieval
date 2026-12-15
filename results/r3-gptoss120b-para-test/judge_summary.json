@@ -1,0 +1,133 @@
+{
+ "judge": "bedrock:openai.gpt-oss-120b-1:0",
+ "rubric": "eb7a145ed3a7",
+ "answers_judged": 990,
+ "questions_complete": 110,
+ "table": {
+  "vector": {
+   "n": 110,
+   "judge": 0.461,
+   "string": 0.478
+  },
+  "hybrid": {
+   "n": 110,
+   "judge": 0.462,
+   "string": 0.492
+  },
+  "hybrid_long": {
+   "n": 110,
+   "judge": 0.485,
+   "string": 0.51
+  },
+  "filtered": {
+   "n": 110,
+   "judge": 0.548,
+   "string": 0.572
+  },
+  "cards": {
+   "n": 110,
+   "judge": 0.862,
+   "string": 0.89
+  },
+  "cards_filtered": {
+   "n": 110,
+   "judge": 0.891,
+   "string": 0.913
+  },
+  "graph": {
+   "n": 110,
+   "judge": 0.892,
+   "string": 0.921
+  },
+  "cypher": {
+   "n": 110,
+   "judge": 0.877,
+   "string": 0.896
+  },
+  "graphrag": {
+   "n": 110,
+   "judge": 0.946,
+   "string": 0.968
+  }
+ },
+ "agreement_with_string_scorer": {
+  "answers": 990,
+  "both_fully_correct_or_both_not": 0.971,
+  "cohen_kappa_fully_correct": 0.933,
+  "string_correct_judge_not": 21,
+  "judge_correct_string_not": 8
+ },
+ "comparisons_judge": {
+  "graphrag - filtered": {
+   "mean": 0.398,
+   "ci95": [
+    0.309,
+    0.487
+   ],
+   "ci95_by_class": [
+    0.354,
+    0.443
+   ]
+  },
+  "graphrag - cards_filtered": {
+   "mean": 0.055,
+   "ci95": [
+    0.006,
+    0.105
+   ],
+   "ci95_by_class": [
+    0.006,
+    0.102
+   ]
+  },
+  "graphrag - hybrid": {
+   "mean": 0.485,
+   "ci95": [
+    0.399,
+    0.575
+   ],
+   "ci95_by_class": [
+    0.437,
+    0.54
+   ]
+  },
+  "graphrag - graph": {
+   "mean": 0.054,
+   "ci95": [
+    0.009,
+    0.105
+   ],
+   "ci95_by_class": [
+    0.009,
+    0.112
+   ]
+  },
+  "graph - filtered": {
+   "mean": 0.344,
+   "ci95": [
+    0.254,
+    0.435
+   ],
+   "ci95_by_class": [
+    0.258,
+    0.423
+   ]
+  },
+  "graph - cards_filtered": {
+   "mean": 0.001,
+   "ci95": [
+    -0.067,
+    0.066
+   ],
+   "ci95_by_class": [
+    -0.069,
+    0.068
+   ]
+  }
+ },
+ "tokens": {
+  "input": 908091,
+  "output": 335468,
+  "estimated_usd": 0.3375
+ }
+}

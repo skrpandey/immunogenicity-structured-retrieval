@@ -99,11 +99,7 @@
   "id": "label_ada:secukinumab",
   "split": "test",
   "category": "lookup_label_ada",
-  "match": false,
-  "only_reference": [
-   "1.2"
-  ],
-  "only_check": []
+  "match": true
  },
  {
   "id": "count:secukinumab",
@@ -121,12 +117,7 @@
   "id": "label_ada:ixekizumab",
   "split": "test",
   "category": "lookup_label_ada",
-  "match": false,
-  "only_reference": [
-   "4",
-   "8"
-  ],
-  "only_check": []
+  "match": true
  },
  {
   "id": "count:ixekizumab",
@@ -234,11 +225,7 @@
   "id": "label_ada:tildrakizumab",
   "split": "test",
   "category": "lookup_label_ada",
-  "match": false,
-  "only_reference": [],
-  "only_check": [
-   "38.4"
-  ]
+  "match": true
  },
  {
   "id": "count:tildrakizumab",
@@ -276,16 +263,11 @@
   "category": "lookup_label_ada",
   "match": false,
   "only_reference": [
-   "0.5",
    "0.8",
    "0.9",
-   "1",
-   "1.4",
    "1.6",
    "1.8",
-   "2",
-   "90.2",
-   "99"
+   "2"
   ],
   "only_check": []
  },
@@ -323,11 +305,7 @@
   "id": "label_ada:pembrolizumab",
   "split": "test",
   "category": "lookup_label_ada",
-  "match": false,
-  "only_reference": [
-   "0.5"
-  ],
-  "only_check": []
+  "match": true
  },
  {
   "id": "count:pembrolizumab",

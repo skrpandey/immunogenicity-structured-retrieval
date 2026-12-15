@@ -1,0 +1,37 @@
+# Which registered outcome measures count as an anti-drug antibody (ADA) outcome. Rule version 2, 2026-12-13.
+#
+# Definition: the outcome measures an immune response (binding or neutralizing antibodies, or "immunogenicity") to a
+# therapeutic product given in the trial. It does not have to be the study drug: which product it concerns is reported
+# separately. Not counted: responses to a vaccine or its antigens, antibodies to an infection, and tumour or immune-cell
+# biomarkers described as "immunogenicity".
+#
+# Version 1 (the runs up to 2026-12-09) counted every outcome containing one of its terms. It counted 38 trials that fail the
+# definition and missed 6 that meet it, mostly because "Anti Drug Antibodies" was written without hyphens.
+# How version 2 was made: every one of the 206 matching trials without an explicit anti-drug antibody phrase, and the 7 trials
+# version 1 did not match, was read (audit/trial_outcomes.csv). Fixed before any rerun.
+version: 2
+explicit:          # any of these is enough
+  - "anti-?\\s?drug[- ]antibod"
+  - "anti-?\\s?therapeutic[- ]antibod"
+  - "anti-?\\s?product[- ]antibod"
+  - "\\bADAs?\\b|\\bADABs?\\b"
+  - "\\bHACA\\b|\\bHAHA\\b|\\bHAMA\\b"
+  - "human anti-(?:chimeric|human|mouse) antibod"
+generic:           # enough unless the trial is listed under not_ada, or the outcome itself is about a vaccine
+  - "immunogen[ei]city"
+  - "neutrali[sz]ing antibod"
+  - "\\bNAbs?\\b"
+vaccine_context: "vaccin|neoantigen|neo-?epitope|SARS-CoV-2|COVID|T[- ]cell (?:response|reactivity)|ELI?SPOT"
+also_ada:          # read: antibodies to a named product that no pattern covers
+  NCT02862535: "Number of Participants With Positive Anti-Andecaliximab Antibodies"
+  NCT04988308: "Number of Participants With Antibodies to Bermekimab"
+  NCT07190833: "Firefly Luciferase Activity-Based Immune Monitoring"   # includes neutralizing antibodies against OTS-412
+not_ada:           # read: the matching outcomes do not measure a response to a therapeutic product
+  vaccine:
+    [NCT03069703, NCT03417882, NCT03422094, NCT03606967, NCT03633110, NCT03665545, NCT03893903, NCT04041310, NCT04187404,
+     NCT04197687, NCT04251117, NCT04405349, NCT04432207, NCT04669171, NCT04808245, NCT04869358, NCT05080218, NCT05269381,
+     NCT05350501, NCT05589597, NCT05898763, NCT06218511, NCT07328087, NCT07347210]
+  biomarker:
+    [NCT02498600, NCT02781506, NCT02917772, NCT03074513, NCT03267836, NCT03289819, NCT03604978, NCT04679480, NCT05076760,
+     NCT05204160, NCT05690048, NCT06357858, NCT07216833]
+  infection: [NCT07820813]

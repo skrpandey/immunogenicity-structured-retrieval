@@ -1,6 +1,5 @@
 """Recompute the scores, paired differences and robustness summaries reported in the paper."""
 import json
-import re
 import random
 import statistics
 from collections import defaultdict
@@ -18,9 +17,11 @@ CATEGORIES = {"single_label": ["lookup_target", "lookup_label_ada"],
               "cross_study": ["count_trials", "class_trials", "class_conditions", "class_sponsors_p3",
                               "class_cross_source"],
               "nab_reporting": ["class_label_nab"]}
-MODELS = {"Llama 3.1 8B": "r2-llama8b", "gpt-oss-120b": "r2-gptoss120b"}
-REPEATS = {"Llama 3.1 8B": ["r2-llama8b-test", "r2-llama8b-seed8-test", "r2-llama8b-seed9-test"],
-           "gpt-oss-120b": ["r2-gptoss120b-test", "r2-gptoss120b-rep2-test", "r2-gptoss120b-rep3-test"]}
+MODELS = {"Llama 3.1 8B": "r3-llama8b", "gpt-oss-120b": "r3-gptoss120b"}      # corrected answer key and rebuilt summaries
+EARLIER = {"Llama 3.1 8B": "r2-llama8b", "gpt-oss-120b": "r2-gptoss120b"}     # before the correction (kept for comparison)
+PRECOMPUTED = {"count_trials", "class_conditions", "class_sponsors_p3"}      # question types whose answer is a stored count or list
+REPEATS = {"Llama 3.1 8B": ["r3-llama8b-test", "r3-llama8b-seed8-test", "r3-llama8b-seed9-test"],
+           "gpt-oss-120b": ["r3-gptoss120b-test", "r3-gptoss120b-rep2-test", "r3-gptoss120b-rep3-test"]}
 PAIRS = [("graph", "filtered"), ("graph", "cards"), ("graph", "cards_filtered"), ("graphrag", "graph")]
 
 ref = yaml.safe_load((ROOT / "data" / "drugs.yaml").read_text())
@@ -88,7 +89,7 @@ def table(title, header, rows):
 
 def check_scores():
     bad = n = 0
-    for run in ["r2-llama8b-test", "r2-gptoss120b-test"]:
+    for run in [f"{p}-test" for p in MODELS.values()]:
         gold = {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "data" / "questions.jsonl").read_text().splitlines()}
         for line in (RES / run / "results.jsonl").read_text().splitlines():
             r = json.loads(line)
@@ -134,7 +135,7 @@ def grader_disagreements(test):
 
 def without_findings():
     by = defaultdict(dict)
-    for line in (RES / "r2-llama8b-nofindings-test" / "results.jsonl").read_text().splitlines():
+    for line in (RES / "r3-llama8b-nofindings-test" / "results.jsonl").read_text().splitlines():
         r = json.loads(line)
         by[r["id"]][r["mode"]] = r
     ids = sorted(by)
@@ -145,7 +146,7 @@ def without_findings():
                                      [by[q]["graph"]["score"] for q in sub])
         rows.append([c, len(sub), r2(mean(by, "graph", sub), "0.001"), r2(mean(by, "graph_nofindings", sub), "0.001"),
                      f"{r2(d, '0.001')} [{r2(lo)}, {r2(hi)}]"])
-    primary = load("r2-llama8b-test")
+    primary = load("r3-llama8b-test")
     d, lo, hi = paired_bootstrap([by[q]["graph_nofindings"]["score"] for q in ids],
                                  [primary[q]["filtered"]["score"] for q in ids])
     rows.append(["graph without findings - filtered (primary run)", len(ids), "", "", f"{r2(d)} [{r2(lo)}, {r2(hi)}]"])
@@ -171,45 +172,78 @@ def nab_questions(test):
           rows)
 
 
-NAB_PCTS_IN_ADA_REFERENCE = {"ixekizumab": {"4", "8"}, "pembrolizumab": {"0.5"}}
+def unaided(by):
+    """Questions whose answer is not a stored count or list."""
+    return [q for q in by if by[q]["graph"]["category"] not in PRECOMPUTED]
 
 
-def reference_check():
-    rows = json.loads((RES / "analysis" / "reference_check.json").read_text())
-    for split in ("test", "dev"):
-        r = [x for x in rows if x["split"] == split]
-        print(f"\nReference answers reproduced by scripts/check_reference.py, {split}: "
-              f"{sum(x['match'] for x in r)} of {len(r)}")
-        for x in r:
-            if not x["match"]:
-                print(f"  {x['id']}: only reference {x.get('only_reference')}, only check {x.get('only_check')}")
-    gold = {q["id"]: q for q in map(json.loads, (ROOT / "data" / "questions.jsonl").read_text().splitlines())}
-    para = {q["id"]: q for q in map(json.loads, (ROOT / "data" / "questions_paraphrased.jsonl").read_text().splitlines())}
-    checked = changed = graded = depends = 0
-    for run in sorted(d.name for d in RES.iterdir() if (d / "results.jsonl").exists()):
-        qs = para if "para" in run else gold
-        for line in (RES / run / "results.jsonl").read_text().splitlines():
-            r = json.loads(line)
-            d = r["id"].split(":", 1)[1]
-            if r["category"] != "lookup_label_ada" or d not in NAB_PCTS_IN_ADA_REFERENCE:
-                continue
-            q = qs[r["id"]]
-            reduced = dict(q, gold=[x for x in q["gold"] if x not in NAB_PCTS_IN_ADA_REFERENCE[d]])
-            checked += 1
-            changed += score(q, r["answer"])["score"] != score(reduced, r["answer"])["score"]
-        jpath = RES / run / "judgments.jsonl"
-        if jpath.exists():
-            for line in jpath.read_text().splitlines():
-                j = json.loads(line)
-                d = j["id"].split(":", 1)[1]
-                if not j["id"].startswith("label_ada:") or d not in NAB_PCTS_IN_ADA_REFERENCE or j.get("judge_score") != 1.0:
-                    continue
-                graded += 1
-                stated = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(j["verdict"].get("asserted_value")))}
-                others = {float(x) for x in qs[j["id"]]["gold"] if x not in NAB_PCTS_IN_ADA_REFERENCE[d]}
-                depends += not (stated & others)
-    print(f"Label answers re-scored without the NAb percentages, all runs: {checked}; scores changed: {changed}")
-    print(f"LLM grades of maximum for these labels: {graded}; resting only on a NAb percentage: {depends}")
+def questions(name="questions.jsonl"):
+    return {q["id"]: q for q in map(json.loads, (ROOT / "data" / name).read_text().splitlines())}
+
+
+def class_member_baseline():
+    """Score of naming every member of the class, without retrieving anything."""
+    gold, rows = questions(), []
+    members = defaultdict(list)
+    for d in ref["drugs"]:
+        members[d["class"]].append(d["id"])
+    for cat in ("class_trials", "class_cross_source", "class_label_nab"):
+        qs = [q for q in gold.values() if q["category"] == cat and q["split"] == "test"]
+        s = [score(q, "; ".join(members[q["id"].split(":", 1)[1]]))["score"] for q in qs]
+        rows.append([cat, len(qs), r2(statistics.fmean(s)), sum(x == 1 for x in s)])
+    table("Naming every member of the class, no retrieval", ["question type", "n", "mean score", "questions scored 1.00"], rows)
+
+
+def condition_cards(test):
+    """Did the class's condition summary reach the filtered fact-card context?"""
+    rows = []
+    for q in sorted(q for q in test["Llama 3.1 8B"] if test["Llama 3.1 8B"][q]["graph"]["category"] == "class_conditions"):
+        c = q.split(":", 1)[1]
+        present = [f"card:class:{c}:conditions" in test[n][q]["cards_filtered"]["sources"] for n in MODELS]
+        rows.append([c, len(questions()[q]["gold"]), *present, *(r2(test[n][q]["cards_filtered"]["score"]) for n in MODELS),
+                     *(r2(test[n][q]["graph"]["score"]) for n in MODELS)])
+    table("Condition questions, filtered fact cards: was the class's condition summary in the context?",
+          ["class", "reference conditions"] + [f"present, {n}" for n in MODELS] + [f"filtered cards, {n}" for n in MODELS] +
+          [f"graph, {n}" for n in MODELS], rows)
+
+
+def retrieval_recall(test):
+    """Share of the reference trials of each counting question with a passage in the context (first Llama run)."""
+    gold, by, rows = questions(), test["Llama 3.1 8B"], []
+    ids = [q for q in by if by[q]["graph"]["category"] == "count_trials"]
+    for m in ("vector", "hybrid", "hybrid_long", "filtered"):
+        rec = [len(set(gold[q]["evidence"]) & set(by[q][m]["sources"])) / gold[q]["gold"] for q in ids]
+        rows.append([m, len(ids), r2(statistics.fmean(rec)), r2(statistics.median(rec)), sum(x == 1 for x in rec)])
+    table("Counting questions: share of the reference trials with a passage in the context",
+          ["method", "questions", "mean recall", "median", "complete"], rows)
+
+
+def by_type_equal_weight(test):
+    rows = []
+    for a, b in [("graph", "filtered"), ("graph", "cards_filtered")]:
+        row = [f"{a} - {b}"]
+        for n in MODELS:
+            t = defaultdict(list)
+            for q, d in test[n].items():
+                t[d["graph"]["category"]].append(d[a]["score"] - d[b]["score"])
+            v = [statistics.fmean(x) for x in t.values()]
+            row.append(f"{r2(statistics.fmean(v))} (range over types {r2(min(v))} to {r2(max(v))})")
+        rows.append(row)
+    table("Mean difference with each question type weighted equally", ["comparison"] + list(MODELS), rows)
+
+
+def key_correction():
+    """Stored answers of the earlier runs under the original and the corrected key (no model was rerun for this)."""
+    new, rows = questions(), []
+    for n, p in EARLIER.items():
+        by = load(f"{p}-test")
+        for m in MODES:
+            s = [score(new[q], by[q][m]["answer"])["score"] for q in by]
+            rows.append([n, m, r2(mean(by, m)), r2(statistics.fmean(s)), sum(x != by[q][m]["score"] for q, x in zip(by, s))])
+    table("Earlier runs (before the correction): original key, corrected key, answers scored differently",
+          ["model", "method", "original key", "corrected key", "answers changed"], rows)
+    a = json.loads((ROOT / "audit" / "summary.json").read_text())
+    print("\nAnswer-key audit:", json.dumps(a["labels"]), json.dumps(a["trials"]), json.dumps(a["attribution_evaluation_links"]))
 
 
 def main():
@@ -217,7 +251,7 @@ def main():
     test = {name: load(f"{p}-test") for name, p in MODELS.items()}
     graded = {name: judged(f"{p}-test") for name, p in MODELS.items()}
 
-    table("Table III. Mean answer score, 110 test questions", ["method"] + [f"{n}, {k}" for n in MODELS for k in
+    table("Table 3. Mean answer score, 110 test questions", ["method"] + [f"{n}, {k}" for n in MODELS for k in
           ("rule-based", "LLM-graded")],
           [[m] + [v for n in MODELS for v in (r2(mean(test[n], m)), r2(mean(graded[n], m, key=None)))]
            for m in MODES])
@@ -229,6 +263,8 @@ def main():
             rows.append(["graph - filtered, without counting questions"] +
                         [diff(test[n], a, b, [q for q in test[n] if test[n][q][a]["category"] != "count_trials"])
                          for n in MODELS])
+            rows.append(["graph - filtered, without counts, conditions and sponsors"] +
+                        [diff(test[n], a, b, unaided(test[n])) for n in MODELS])
             cls = []
             for n in MODELS:
                 groups = defaultdict(list)
@@ -237,9 +273,22 @@ def main():
                 lo, hi = cluster_bootstrap(groups)
                 cls.append(f"[{r2(lo)}, {r2(hi)}]")
             rows.append(["graph - filtered, class-level interval"] + cls)
+    rows.append(["graph - cards_filtered, without condition questions"] +
+                [diff(test[n], "graph", "cards_filtered", [q for q in test[n] if test[n][q]["graph"]["category"] != "class_conditions"])
+                 for n in MODELS])
+    cls = []
+    for n in MODELS:
+        groups = defaultdict(list)
+        for q in test[n]:
+            groups[drug_class(q)].append(test[n][q]["graph"]["score"] - test[n][q]["cards_filtered"]["score"])
+        cls.append("[{}, {}]".format(*(r2(x) for x in cluster_bootstrap(groups))))
+    rows.append(["graph - cards_filtered, class-level interval"] + cls)
     for a, b in [("graph", "filtered"), ("graph", "cards_filtered")]:
         rows.append([f"{a} - {b}, LLM-graded"] + [diff(graded[n], a, b, list(graded[n]), key=None) for n in MODELS])
-    table("Table IV. Paired differences [95% bootstrap interval]", ["comparison"] + list(MODELS), rows)
+    for a, b in [("graph", "filtered"), ("graph", "cards_filtered")]:
+        para = {n: load(f"{p}-para-test") for n, p in MODELS.items()}
+        rows.append([f"{a} - {b}, reworded questions"] + [diff(para[n], a, b, list(para[n])) for n in MODELS])
+    table("Table 4. Paired differences [95% bootstrap interval]", ["comparison"] + list(MODELS), rows)
 
     for n in MODELS:
         by = test[n]
@@ -248,12 +297,12 @@ def main():
               [[c, len(ids), *(r2(mean(by, m, ids)) for m in ("filtered", "cards_filtered", "graph"))]
                for c, types in CATEGORIES.items() for ids in [[q for q in by if cat(q) in types]]])
         types = sorted({cat(q) for q in by})
-        table(f"Supplementary Table S2, {n}", ["type", "n"] + MODES,
+        table(f"Supplementary Table S1, {n}", ["type", "n"] + MODES,
               [[t, len(ids)] + [r2(mean(by, m, ids)) for m in MODES]
                for t in types for ids in [[q for q in by if cat(q) == t]]])
 
     para = {n: load(f"{p}-para-test") for n, p in MODELS.items()}
-    table("Supplementary Table S3. Original and paraphrased questions", ["method"] +
+    table("Original and reworded questions, mean scores", ["method"] +
           [f"{n}, {k}" for n in MODELS for k in ("original", "paraphrased")],
           [[m] + [r2(mean(d[n], m)) for n in MODELS for d in (test, para)] for m in MODES])
 
@@ -266,7 +315,7 @@ def main():
             same = sum(len({d[q][m]["answer"] for d in data}) == 1 for q in ids)
             changed = sum(len({d[q][m]["score"] for d in data}) > 1 for q in ids)
             rows.append([m, *(r2(x, "0.001") for x in means), r2(max(means) - min(means), "0.001"), same, changed])
-        table(f"Supplementary Table S4, {n}", ["method", "run 1", "run 2", "run 3", "range", "same wording",
+        table(f"Repeat runs, mean scores, {n}", ["method", "run 1", "run 2", "run 3", "range", "same wording",
                                                "score changed"], rows)
         table(f"Repeat runs, paired differences, {n}", ["comparison", "run 1", "run 2", "run 3"],
               [[f"{a} - {b}"] + [diff(d, a, b, ids) for d in data]
@@ -276,7 +325,11 @@ def main():
     grader_disagreements(test)
     without_findings()
     nab_questions(test)
-    reference_check()
+    class_member_baseline()
+    condition_cards(test)
+    retrieval_recall(test)
+    by_type_equal_weight(test)
+    key_correction()
 
 
 if __name__ == "__main__":

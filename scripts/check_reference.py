@@ -1,8 +1,13 @@
 """Recompute the reference answers from the source records with a second implementation of the stated rules.
 
-Usage: python scripts/check_reference.py RECORDS_DIR
+Usage: python scripts/check_reference.py RECORDS_DIR [--original]
 RECORDS_DIR holds dailymed/<set id>.xml, clinicaltrials/<NCT>.json and europepmc/<PMC>.json
 (see data/source_manifest.jsonl). Writes results/analysis/reference_check.json.
+
+Corrected key: trial outcomes follow data/ada_outcomes.yaml; for label percentages, which were read and not computed, the
+script only checks that each accepted value stands in the Immunogenicity section. With --original it applies the rules used
+before the correction to data/questions_original_key.jsonl (reference_check_original_key.json). Those rules shared the errors
+of the original key, so this check had not revealed them.
 """
 import json
 import re
@@ -14,11 +19,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = Path(sys.argv[1])
+ORIGINAL = "--original" in sys.argv
 NS = "{urn:hl7-org:v3}"
 
 ref = yaml.safe_load((ROOT / "data" / "drugs.yaml").read_text())
 coll = json.loads((ROOT / "data" / "collection.json").read_text())
 drugs = {d["id"]: d for d in ref["drugs"]}
+RULES = yaml.safe_load((ROOT / "data" / "ada_outcomes.yaml").read_text())
 names = {i: [i, d["brand"], *d.get("aliases", [])] for i, d in drugs.items()}
 ADA_TERMS = re.compile(
     r"anti-?drug antibod|antidrug antibod|\bADAs?\b|immunogenicity|neutrali[sz]ing antibod|\bNAbs?\b"
@@ -37,6 +44,22 @@ def anti_drug(text, linked):
                for d in linked for n in names[d])
 
 
+def has(patterns, text):
+    return any(re.search(p, text, re.I) for p in patterns)
+
+
+def ada_outcome(nct, measure, description, linked):
+    text = f"{measure} {description}"
+    if ORIGINAL:
+        return bool(ADA_TERMS.search(text)) or anti_drug(text, linked)
+    if any(nct in ids for ids in RULES["not_ada"].values()):
+        return False
+    if nct in RULES["also_ada"] and measure.strip().lower() == RULES["also_ada"][nct].strip().lower():
+        return True
+    return has(RULES["explicit"], text) or anti_drug(text, linked) or \
+        (has(RULES["generic"], text) and not has([RULES["vaccine_context"]], text))
+
+
 def trial(nct):
     st = json.loads((RAW / "clinicaltrials" / f"{nct}.json").read_text())
     p = st["protocolSection"]
@@ -44,11 +67,11 @@ def trial(nct):
            for x in [iv.get("name", ""), *(iv.get("otherNames") or [])]]
     linked = [d for d in drugs if any(NAME_RX[d].search(x) for x in ivs)]
     om = p.get("outcomesModule", {})
-    texts = [f"{o.get('measure', '')} {o.get('description', '')}"
-             for k in ("primaryOutcomes", "secondaryOutcomes", "otherOutcomes") for o in om.get(k) or []]
+    outcomes = [(o.get("measure", ""), o.get("description") or "")
+                for k in ("primaryOutcomes", "secondaryOutcomes", "otherOutcomes") for o in om.get(k) or []]
     mesh = [m["term"] for m in st.get("derivedSection", {}).get("conditionBrowseModule", {}).get("meshes") or []]
     mesh = [f"{t.split(',')[1].strip()} {t.split(',')[0].strip()}" if t.count(",") == 1 else t for t in mesh]
-    return {"drugs": linked, "ada": any(ADA_TERMS.search(t) or anti_drug(t, linked) for t in texts),
+    return {"drugs": linked, "ada": any(ada_outcome(nct, m, x, linked) for m, x in outcomes),
             "conds": set(mesh or p.get("conditionsModule", {}).get("conditions") or []),
             "p3": "PHASE3" in (p.get("designModule", {}).get("phases") or []),
             "sponsor": p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", "")}
@@ -118,20 +141,24 @@ for c in ref["classes"]:
                                                          for s in sentences(labels[m][0]))}
 
 rows = []
-for line in (ROOT / "data" / "questions.jsonl").read_text().splitlines():
+for line in (ROOT / "data" / ("questions_original_key.jsonl" if ORIGINAL else "questions.jsonl")).read_text().splitlines():
     q = json.loads(line)
     g, v = q["gold"], mine[q["id"]]
     if q["category"] == "lookup_target":
         ok = v
     elif q["category"] == "count_trials":
         ok = v == g
+    elif q["category"] == "lookup_label_ada" and not ORIGINAL:
+        imm = labels[q["id"].split(":", 1)[1]][0]
+        v = {x for x in g if re.search(rf"(?<![\d.]){re.escape(x)}(?![\d]|\.\d)", imm)}
+        ok = v == set(g)
     else:
         ok = v == set(g)
     row = {"id": q["id"], "split": q["split"], "category": q["category"], "match": bool(ok)}
     if not ok and isinstance(v, set):
         row["only_reference"], row["only_check"] = sorted(set(g) - v), sorted(v - set(g))
     rows.append(row)
-out = ROOT / "results" / "analysis" / "reference_check.json"
+out = ROOT / "results" / "analysis" / ("reference_check_original_key.json" if ORIGINAL else "reference_check.json")
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(rows, indent=1))
 for split in ("test", "dev"):

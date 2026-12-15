@@ -1,0 +1,882 @@
+[
+ {
+  "id": "target:adalimumab",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:adalimumab",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:adalimumab",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:infliximab",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:infliximab",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:infliximab",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:etanercept",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:etanercept",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:etanercept",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:golimumab",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:golimumab",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:golimumab",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:certolizumab pegol",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:certolizumab pegol",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:certolizumab pegol",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:secukinumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:secukinumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": false,
+  "only_reference": [
+   "1.2"
+  ],
+  "only_check": []
+ },
+ {
+  "id": "count:secukinumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:ixekizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:ixekizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": false,
+  "only_reference": [
+   "4",
+   "8"
+  ],
+  "only_check": []
+ },
+ {
+  "id": "count:ixekizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:brodalumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:brodalumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:brodalumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:bimekizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:bimekizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:bimekizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:ustekinumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:ustekinumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:ustekinumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:guselkumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:guselkumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:guselkumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:risankizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:risankizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:risankizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:tildrakizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:tildrakizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": false,
+  "only_reference": [],
+  "only_check": [
+   "38.4"
+  ]
+ },
+ {
+  "id": "count:tildrakizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:mirikizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:mirikizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:mirikizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:tocilizumab",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:tocilizumab",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": false,
+  "only_reference": [
+   "0.5",
+   "0.8",
+   "0.9",
+   "1",
+   "1.4",
+   "1.6",
+   "1.8",
+   "2",
+   "90.2",
+   "99"
+  ],
+  "only_check": []
+ },
+ {
+  "id": "count:tocilizumab",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:sarilumab",
+  "split": "dev",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:sarilumab",
+  "split": "dev",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:sarilumab",
+  "split": "dev",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:pembrolizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:pembrolizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": false,
+  "only_reference": [
+   "0.5"
+  ],
+  "only_check": []
+ },
+ {
+  "id": "count:pembrolizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:nivolumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:nivolumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:nivolumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:cemiplimab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:cemiplimab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:cemiplimab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:atezolizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:atezolizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:atezolizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:durvalumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:durvalumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:durvalumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:avelumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:avelumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:avelumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:vedolizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:vedolizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:vedolizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:natalizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:natalizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:natalizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:rituximab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:rituximab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:rituximab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:ocrelizumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:ocrelizumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:ocrelizumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:ofatumumab",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:ofatumumab",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:ofatumumab",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:ado-trastuzumab emtansine",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:ado-trastuzumab emtansine",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:ado-trastuzumab emtansine",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:fam-trastuzumab deruxtecan",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:fam-trastuzumab deruxtecan",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:fam-trastuzumab deruxtecan",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:brentuximab vedotin",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "label_ada:brentuximab vedotin",
+  "split": "test",
+  "category": "lookup_label_ada",
+  "match": true
+ },
+ {
+  "id": "count:brentuximab vedotin",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "target:enfortumab vedotin",
+  "split": "test",
+  "category": "lookup_target",
+  "match": true
+ },
+ {
+  "id": "count:enfortumab vedotin",
+  "split": "test",
+  "category": "count_trials",
+  "match": true
+ },
+ {
+  "id": "class_trials:tnf_blocker",
+  "split": "dev",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:tnf_blocker",
+  "split": "dev",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:tnf_blocker",
+  "split": "dev",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:tnf_blocker",
+  "split": "dev",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:tnf_blocker",
+  "split": "dev",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:il17_inhibitor",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:il17_inhibitor",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:il17_inhibitor",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:il17_inhibitor",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:il17_inhibitor",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:il23_p19_inhibitor",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:il23_p19_inhibitor",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:il23_p19_inhibitor",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:il23_p19_inhibitor",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:il23_p19_inhibitor",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:il12_23_inhibitor",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:il12_23_inhibitor",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:il12_23_inhibitor",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_cross:il12_23_inhibitor",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:il6r_inhibitor",
+  "split": "dev",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:il6r_inhibitor",
+  "split": "dev",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:il6r_inhibitor",
+  "split": "dev",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:il6r_inhibitor",
+  "split": "dev",
+  "category": "class_label_nab",
+  "match": false,
+  "only_reference": [
+   "tocilizumab"
+  ],
+  "only_check": []
+ },
+ {
+  "id": "class_cross:il6r_inhibitor",
+  "split": "dev",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:pd1_inhibitor",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:pd1_inhibitor",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:pd1_inhibitor",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:pd1_inhibitor",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:pd1_inhibitor",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:pdl1_inhibitor",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:pdl1_inhibitor",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:pdl1_inhibitor",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:pdl1_inhibitor",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:pdl1_inhibitor",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:integrin_inhibitor",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:integrin_inhibitor",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:integrin_inhibitor",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:integrin_inhibitor",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:integrin_inhibitor",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:cd20_antibody",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:cd20_antibody",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:cd20_antibody",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:cd20_antibody",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:cd20_antibody",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ },
+ {
+  "id": "class_trials:adc",
+  "split": "test",
+  "category": "class_trials",
+  "match": true
+ },
+ {
+  "id": "class_conditions:adc",
+  "split": "test",
+  "category": "class_conditions",
+  "match": true
+ },
+ {
+  "id": "class_sponsors_p3:adc",
+  "split": "test",
+  "category": "class_sponsors_p3",
+  "match": true
+ },
+ {
+  "id": "class_label_nab:adc",
+  "split": "test",
+  "category": "class_label_nab",
+  "match": true
+ },
+ {
+  "id": "class_cross:adc",
+  "split": "test",
+  "category": "class_cross_source",
+  "match": true
+ }
+]

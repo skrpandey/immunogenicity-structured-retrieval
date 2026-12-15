@@ -1,0 +1,532 @@
+model,question,method,rule_score,llm_grade,cause,grader_asserted,grader_reason,answer,author_check
+Llama 3.1 8B,label_ada:secukinumab,vector,1.0,0.0,LLM grader error,Less than 1%,The answer gives 'Less than 1%' which does not match the accepted percentages of 1% or 1.2%.,Less than 1% [12.6].,
+Llama 3.1 8B,label_ada:secukinumab,hybrid,1.0,0.0,LLM grader error,Less than 1%,"The answer states ""Less than 1%"", which does not match the accepted percentages of 1% or 1.2%.","Less than 1% [12.6 Immunogenicity, context 1].",
+Llama 3.1 8B,label_ada:secukinumab,filtered,1.0,0.0,LLM grader error,Less than 1%,The answer gives 'Less than 1%' which does not match the accepted percentages 1% or 1.2%.,"Less than 1% [12.6 Immunogenicity, Context 1].",
+Llama 3.1 8B,label_ada:secukinumab,cards,1.0,0.0,LLM grader error,Less than 1%,"The answer gives ""Less than 1%"" which does not match the accepted percentages of 1% or 1.2%.","Less than 1% [12.6 Immunogenicity, context item 1].",
+Llama 3.1 8B,label_ada:secukinumab,cards_filtered,1.0,0.0,LLM grader error,Less than 1%,"The answer gives ""Less than 1%"" which does not match the accepted percentages of 1% or 1.2%.","Less than 1% [12.6 Immunogenicity, context 1]. 
+
+In up to 52 weeks of treatment with subcutaneous COSENTYX in controlled trials in adult patients with PsO, PsA, AS, nr-axSpA, HS, and in pediatric patients with PsO, JPsA and ERA [see Clinical Studies (14)], the incidence of ADA formation was less than 1% (25 of 6268 total of subjects treated with COSENTYX).",
+Llama 3.1 8B,label_ada:secukinumab,graph,1.0,0.0,LLM grader error,Less than 1%,"The answer gives ""Less than 1%"", which does not match the accepted percentages of 1% or 1.2%.",Less than 1% [19].,
+Llama 3.1 8B,label_ada:secukinumab,graphrag,1.0,0.0,LLM grader error,Less than 1%,"The answer's first stated percentage is 'Less than 1%', which does not match the gold values of 1% or 1.2%.","According to [19] and [20], less than 1% of subjects treated with COSENTYX developed antibodies to secukinumab in up to 52 weeks of treatment. 
+
+In adult patients with PsO, PsA, AS, nr-axSpA, HS, and in pediatric patients with PsO, JPsA and ERA, the incidence of ADA formation was less than 1% (25 of 6268 total of subjects treated with COSENTYX) [19].
+The observed incidence of anti-drug antibodies is highly dependent on the sensitivity and specificity of the assay. Differences in assay methods preclude meaningful comparisons of the incidence of anti-drug antibodies (ADA) in the trials described below with the incidence of ADA in other trials, including those of COSENTYX (secukinumab). [19]
+
+In adult patients with PMR, the incidence of treatment-emergent ADA formation was 1.2% [20].
+
+Therefore, the answer is: Less than 1%, and 1.2%.",
+Llama 3.1 8B,label_ada:bimekizumab,cypher,0.0,1.0,rule too strict,47,"The answer's first listed percentage is 47%, which matches one of the accepted gold percentages.","Not found in the provided sources.
+
+However, based on the context [1], we can infer that 47%, 59%, 44%, and 57% of patients developed anti-drug antibodies. 
+
+The items are:
+- 47%
+- 59%
+- 44%
+- 57%
+
+So, there are 4 percentages listed in the provided sources.",
+Llama 3.1 8B,target:ustekinumab,cards_filtered,1.0,0.0,LLM grader error,IL-12 and IL-23,"The answer states the target as IL-12 and IL-23, not the p40 subunit required by the gold answer.","IL-12 and IL-23 [2.12.1]. 
+
+The molecular targets are the cytokines IL-12 and IL-23, which share a p40 subunit that ustekinumab binds to.",
+Llama 3.1 8B,label_ada:ustekinumab,filtered,1.0,0.0,LLM grader error,6-12.4%,The answer gives a range (6‑12.4%) rather than a single percentage matching any of the gold values.,"According to [1], approximately 6 to 12.4% of subjects treated with STELARA in clinical trials in subjects with plaque psoriasis and psoriatic arthritis developed antibodies to ustekinumab.
+
+So, the answer is: 6-12.4%. 
+
+Context items used: [1]",
+Llama 3.1 8B,label_ada:ustekinumab,cards_filtered,1.0,0.0,LLM grader error,6 to 12.4%,The answer provides a range (6 to 12.4%) rather than a single percentage matching any of the accepted gold values.,6 to 12.4% [1].,
+Llama 3.1 8B,label_ada:ustekinumab,graph,1.0,0.0,LLM grader error,6 to 12.4%,The answer provides a range (6 to 12.4%) instead of a single accepted percentage from the gold list.,"According to [20] and [21], approximately 6 to 12.4% of subjects treated with STELARA in clinical trials in subjects with plaque psoriasis and psoriatic arthritis developed antibodies to ustekinumab.
+
+In clinical trials in adult subjects with Crohn's disease and ulcerative colitis, 2.9% and 4.6% of subjects, respectively, developed antibodies to ustekinumab when treated with STELARA for approximately one year.",
+Llama 3.1 8B,label_ada:ustekinumab,graphrag,1.0,0.0,LLM grader error,6 to 12.4%,The answer’s first reported value is a range (6 to 12.4%) rather than a single percentage matching any of the accepted gold numbers.,"According to [20] and [21], approximately 6 to 12.4% of subjects treated with STELARA in clinical trials in subjects with plaque psoriasis and psoriatic arthritis developed antibodies to ustekinumab.
+
+In clinical trials in adult subjects with Crohn's disease and ulcerative colitis, 2.9% and 4.6% of subjects, respectively, developed antibodies to ustekinumab when treated with STELARA for approximately one year.",
+Llama 3.1 8B,label_ada:guselkumab,cypher,0.0,1.0,rule too strict,6,"The answer's first listed percentage is 6, which matches one of the accepted gold percentages.","Not found in the provided sources.
+
+However, based on the context [1], we can see that there are 8 rows with different ADA percentages. But since it's a query result and not an actual label text, we cannot directly infer the US label information from this context.
+
+But if I had to answer based on the data given: 
+The percentages of patients who developed anti-drug antibodies (ADA) according to the query results are:
+6.0 [1], 5.0 [2], 9.0 [3,7], 11.0 [4], None [5], 9.0 [6], 18.0 [7], and 2.0 [8].",
+Llama 3.1 8B,label_ada:tildrakizumab,graph,1.0,0.0,rule too lenient,4,"The answer finally asserts the value 4, which does not match any of the accepted percentages (6.3, 6.5, 8.3).","According to the US label [2, 3, 4, 5, 12.6], the percentages of patients who developed anti-drug antibodies (ADA) are:
+
+* 8.3% (51/615) up to 420 weeks [2]
+* 6.3% in patients with active psoriatic arthritis [3]
+* 8.3% (51/615) up to 420 weeks [12.6]
+* 6.5% (26/400) up to week 64 [11]
+
+So, the answer is: 4.",
+Llama 3.1 8B,count:tildrakizumab,graph,1.0,0.0,rule too lenient,[],The answer provides multiple conflicting counts (3 and 2) instead of a single definitive number.,"3 [1], 2 [2, 3]",
+Llama 3.1 8B,count:cemiplimab,graphrag,0.0,1.0,rule too strict,41,"The answer asserts the count as 41, which matches the gold count.","1 [2] mentions that ""41 of them"" (clinical trials involving cemiplimab) have an anti-drug antibody (immunogenicity) outcome.
+
+Therefore, the answer is:
+41",
+Llama 3.1 8B,label_ada:avelumab,cards,0.0,1.0,rule too strict,8.9,"The answer asserts 8.9%, which is one of the accepted gold percentages.","Not found in the provided sources.
+
+However, according to [10], in a clinical trial (NCT01772004) for metastatic or locally advanced solid tumors, 8.9% (7/79) of patients developed anti-drug antibodies in the JAVELIN Merkel 200 Part A trial, as listed in Table 9 of the BAVENCIO US label [1].",
+Llama 3.1 8B,target:natalizumab,cards,1.0,0.0,LLM grader error,β4-integrin,"The answer states the target is β4-integrin, which does not match the gold target α4 (alpha4).","α4-integrin [2]. Specifically, it binds to the α4-subunit of α4β1 and α4β7 integrins.",
+Llama 3.1 8B,target:ocrelizumab,cards_filtered,1.0,0.0,unclear,CD20-expressing B-cells,"The answer names CD20-expressing B-cells, which does not directly match the target CD20.",CD20-expressing B-cells [1].,
+Llama 3.1 8B,label_ada:ocrelizumab,filtered,0.0,1.0,rule too strict,1%,"The answer states approximately 1%, which matches one of the accepted percentages in the gold answer.","Not found in the provided sources. The context only mentions that 12 out of 1131 adult patients tested positive for ADAs, which is approximately 1%, but it does not provide a specific percentage for all patients.",
+Llama 3.1 8B,label_ada:ocrelizumab,cards,0.0,1.0,rule too strict,1,"The answer asserts approximately 1%, which matches one of the gold acceptable percentages.","Not found in the provided sources.
+
+However, according to [1], it is stated that ""Differences in assay methods preclude meaningful comparisons of the incidence of anti-drug antibodies in other studies..."" but does not provide a specific percentage. 
+
+But, according to [8] (TREMFYA label), which discusses immunogenicity and mentions differences in assay methods, we can infer that the OCREVUS label might also mention this issue.
+
+However, if we look at [1], it is stated that ""In Studies 1, 2, and 3, 12 (~1%) out of 1131 adult patients tested positive for ADAs..."" which implies a percentage of approximately 1% in those studies.",
+Llama 3.1 8B,label_ada:ofatumumab,filtered,1.0,0.0,rule too lenient,2%,The answer states 2% while the US label reports 0.2%.,"2% [6.2 Immunogenicity]. 
+
+The context states that ""Treatment-induced anti-drug antibodies (ADAs) were detected in 2 of 914 (0.2%) KESIMPTA-treated patients;"" [1].",
+Llama 3.1 8B,label_ada:ofatumumab,cards_filtered,1.0,0.0,rule too lenient,2%,The answer asserts 2% while the gold answer is 0.2%.,"2% [6]. 
+
+The context states that ""Treatment-induced anti-drug antibodies (ADAs) were detected in 2 of 914 (0.2%) KESIMPTA-treated patients;"" [1].",
+Llama 3.1 8B,label_ada:ofatumumab,cypher,1.0,0.0,rule too lenient,20%,"The answer's first stated percentage is 20%, which does not match the gold value of 0.2%","According to [1], 20% of patients developed anti-drug antibodies, as indicated by an ADA pct of 0.2.",
+Llama 3.1 8B,count:ofatumumab,graphrag,0.0,1.0,rule too strict,11,"The answer ultimately states 11 trials, matching the gold count.","0 [1]
+
+However, if we look at the context, there are actually 11 trials that involve ofatumumab and have an anti-drug antibody (immunogenicity) outcome. 
+
+The correct answer is:
+11 [2]",
+Llama 3.1 8B,class_trials:il17_inhibitor,vector,1.0,0.75,rule too lenient,"['secukinumab', 'ixekizumab', 'brodalumab']","The answer omitted bimekizumab and added a non‑gold item, so it does not match the full gold list.","Secukinumab [6] and Bimekizumab-bkzx [10] have at least one clinical trial with an anti-drug antibody (immunogenicity) outcome.
+
+Secukinumab [6]: The study analyzed the association of antidrug antibody positivity with EULAR response to treatment at month 12, and detected antidrug antibody serum levels at months 1, 3, 6, 12, and 15 to 18.
+
+Bimekizumab-bkzx [10] is not directly mentioned in this corpus as having a clinical trial with an anti-drug antibody outcome. However, Bimekizumab-bkzx is mentioned in the context of IL-17 inhibitors, but no specific clinical trial or study is referenced that includes immunogenicity outcomes.
+
+However, Brodalumab [2] and Ixekizumab [7] are also IL-17 inhibitors, and they have mechanisms of action similar to Secukinumab. Therefore, it can be inferred that these drugs may also have clinical trials with anti-drug antibody (immunogenicity) outcomes.
+
+So the correct answer is: Brodalumab [2], Ixekizumab [7], Secukinumab [6] and possibly others in this corpus.",
+Llama 3.1 8B,class_sponsors_p3:il17_inhibitor,cards,0.9091,1.0,rule too strict,"['Eli Lilly and Company', 'LEO Pharma', 'Novartis Pharmaceuticals', 'Taizhou Mabtech Pharmaceutical Co.,Ltd', 'UCB Biopharma SRL']",The answer lists exactly the five gold sponsor names and no additional items.,"According to [2] and [5], the lead sponsors of the Phase 3 trials involving IL-17 inhibitors are:
+
+1. Eli Lilly and Company
+2. LEO Pharma
+3. Novartis Pharmaceuticals
+4. Taizhou Mabtech Pharmaceutical Co.,Ltd
+5. UCB Biopharma SRL
+
+And also, according to [12], Radboud University Medical Center is the lead sponsor of a Phase 4 trial involving IL-17 inhibitors.
+
+However, since the question specifically asks about Phase 3 trials, we can ignore the Phase 4 trial and focus on the other sources. 
+
+So, the correct answer is:
+
+1. Eli Lilly and Company
+2. LEO Pharma
+3. Novartis Pharmaceuticals
+4. Taizhou Mabtech Pharmaceutical Co.,Ltd
+5. UCB Biopharma SRL",
+Llama 3.1 8B,class_cross:il17_inhibitor,vector,1.0,0.8,rule too lenient,"['secukinumab', 'ixekizumab']","The answer only lists secukinumab and ixekizumab, omitting brodalumab, so it does not include all gold items.","Secukinumab [7, 4] and Ixekizumab [9]. 
+
+Context items used:
+[7]: Secukinumab's mechanism of action and pharmacodynamics
+[4]: Study on aptamers targeting IL-17A and its receptor, which mentions secukinumab as a reference control.
+
+Additionally, Brodalumab is mentioned in the context [2] but it does not have an open-access paper about it.",
+Llama 3.1 8B,class_trials:il12_23_inhibitor,hybrid,0.3333,1.0,rule too strict,['ustekinumab'],"The answer ultimately asserts only ustekinumab, matching the sole gold item with no extra items.","Ustekinumab [1] has a clinical trial mentioned in [7], where it is stated that ""a positive relationship was observed between exposure and rates of clinical remission, clinical response, and endoscopic improvement"" but no specific information about anti-drug antibodies (immunogenicity) is provided.
+
+However, Guselkumab [8] has a study mentioned in [9] which investigates the contribution of the LALA mutation in the Fc portion to IL-23 neutralization in vivo. The study compares the efficacy of Guselkumab with and without the LALA mutation, but it does not provide information about anti-drug antibodies (immunogenicity).
+
+Risankizumab [6] has a clinical trial mentioned in [2], where it is stated that ""Emerging evidence, mostly for risankizumab, demonstrates dose-response relationships, suggests potential maintenance thresholds, and outlines possible dose optimization strategies."" However, no specific information about anti-drug antibodies (immunogenicity) is provided.
+
+Mirikizumab [3] has a clinical trial mentioned in [2], where it is stated that ""Risankizumab, mirikizumab, and guselkumab share broadly similar pharmacokinetic and pharmacodynamic properties, including linear clearance, long half-lives, and low immunogenicity."" However, no specific information about anti-drug antibodies (immunogenicity) for Mirikizumab is provided.
+
+Tildrakizumab [5] has a clinical trial mentioned in [2], where it is stated that ""Risankizumab, mirikizumab, and guselkumab share broadly similar pharmacokinetic and pharmacodynamic properties, including linear clearance, long half-lives, and low immunogenicity."" However, no specific information about anti-drug antibodies (immunogenicity) for Tildrakizumab is provided.
+
+Therefore, the answer is: Ustekinumab [1] has a clinical trial mentioned in [7], but it does not provide information about anti-drug antibodies (immunogenicity).",
+Llama 3.1 8B,class_conditions:il12_23_inhibitor,cypher,1.0,0.9231,rule too lenient,"['Crohn Disease', 'Healthy Volunteers', 'Moderate to Severe Chronic Plaque Psoriasis', 'Psoriasis', 'Skin Diseases', 'Takayasu Arteritis']","The answer omitted the gold item ""Healthy"".","Based on the context [1], the following conditions were studied in the clinical trials involving IL-12/IL-23 p40 inhibitors:
+
+1. Crohn Disease
+2. Healthy Volunteers
+3. Moderate to Severe Chronic Plaque Psoriasis
+4. Psoriasis
+5. Skin Diseases
+6. Takayasu Arteritis
+
+These are listed as distinct conditions in the result of the database query [n].",
+Llama 3.1 8B,class_cross:il12_23_inhibitor,hybrid,0.5,1.0,rule too strict,['ustekinumab'],"The answer ultimately asserts only ustekinumab, matching the gold list with no extra items.","Based on the context, the following IL-12/IL-23 p40 inhibitors have both an open-access paper about them and a clinical trial with an anti-drug antibody outcome:
+
+1. Ustekinumab (STEALARA) - [1] and [4]
+2. Guselkumab (not explicitly mentioned in the question, but implied as it is discussed in [2] and [4])
+3. Risankizumab (not explicitly mentioned in the question, but implied as it is discussed in [3])
+
+However, based on the context provided, only Ustekinumab has a clinical trial with an anti-drug antibody outcome mentioned ([1]).",
+Llama 3.1 8B,class_cross:pd1_inhibitor,hybrid,1.0,0.8,rule too lenient,"['pembrolizumab', 'cemiplimab']","The answer only lists pembrolizumab and cemiplimab, omitting nivolumab, so it does not assert all gold items.","Based on the context, the following PD-1 inhibitors meet the criteria:
+
+* Cemiplimab (paper [7] and trial NCT01714739 is not related to cemiplimab but another trial NCT06963814 has a condition of Advanced Cancer which could be treated with cemiplimab)
+* Pembrolizumab (paper [7], trial NCT03881488, NCT04866485, NCT05978102 and NCT06963814)
+
+Note that the paper [7] specifically mentions pembrolizumab and nivolumab as examples of anti-PD-1 mAbs.",
+Llama 3.1 8B,class_cross:pd1_inhibitor,filtered,1.0,0.8,rule too lenient,"['nivolumab', 'cemiplimab']","The answer lists only nivolumab and cemiplimab, omitting pembrolizumab, so it does not include all gold items.","Based on the provided context:
+
+* Cemiplimab has an open-access paper [5] discussing its bioanalytical challenges due to prior checkpoint inhibitor exposure, including interference from other anti-PD-1 biologics.
+* Nivolumab also has an open-access paper [5] discussing its impact on immunoassays for cemiplimab.
+
+Both papers discuss the potential for cross-reactivity or interference with residual prior biologics in immunoassays, which is relevant to anti-drug antibody outcomes.
+
+The clinical trials that mention anti-drug antibodies (ADAs) are:
+
+* NCT02658890 [2] mentions ""ANTI-PD1"" and ""ANTI-CTLA-4"", but does not specifically discuss ADAs.
+* NCT03228667 [4] lists several combinations of immunotherapies, including some that involve PD-1 inhibitors (e.g., pembrolizumab, nivolumab), but does not specifically mention ADAs.
+
+However, the clinical trials that do mention anti-drug antibodies are:
+
+* NCT03881488 [1] mentions ""anti-drug antibodies"" in its description of the trial.
+* NCT07639450 [6] lists ""Anti-Drug Antibody (ADA) Assay"" as one of the assessments.
+
+Therefore, the PD-1 inhibitors that have both an open-access paper about them and a clinical trial with an anti-drug antibody outcome are:
+
+* Cemiplimab: has an open-access paper discussing its bioanalytical challenges due to prior checkpoint inhibitor exposure [5], and NCT03881488 [1] mentions ""anti-drug antibodies"".
+* Nivolumab: has an open-access paper discussing its impact on immunoassays for cemiplimab [5], but does not have a specific clinical trial mentioned in the context that discusses ADAs. However, it is listed as one of the interventions in several trials (e.g., NCT03228667 [4]), and has a clinical trial (NCT07639450 [6]) that lists ""Anti-Drug Antibody (ADA) Assay"" as an assessment.
+
+So, the answer is:
+
+* Cemiplimab: 1 open-access paper and 1 clinical trial with ADAs
+* Nivolumab: 1 open-access paper and 1 clinical trial with ADAs",
+Llama 3.1 8B,class_cross:pd1_inhibitor,cards_filtered,1.0,0.8,rule too lenient,"['pembrolizumab', 'nivolumab']","The answer omits cemiplimab, which is required by the gold list.","Based on the context, the following PD-1 inhibitors have both an open-access paper about them and a clinical trial with an anti-drug antibody (immunogenicity) outcome:
+
+* pembrolizumab (KEYTRUDA): [2] has 7 open-access papers, and multiple trials in [5], [10] have immunogenicity outcomes.
+* nivolumab (OPDIVO): [3] has 4 open-access papers, and multiple trials in [6], [8] have immunogenicity outcomes.
+
+Note that cemiplimab (LIBTAYO) also has an open-access paper about it ([9]) but only one trial with an anti-drug antibody outcome is mentioned.",
+Llama 3.1 8B,class_trials:pdl1_inhibitor,hybrid,1.0,0.8571,rule too lenient,"['atezolizumab', 'durvalumab', 'avelumab']","All gold PD-L1 inhibitors are listed but an extra non‑PD‑L1 inhibitor (N-803) is also asserted, making the list incorrect.","Atezolizumab, durvalumab, avelumab, and N-803. 
+
+[2] mentions AZD9150 + Durvalumab and Part A: Durvalumab anti-drug antibody titres.
+[5] mentions Avelumab in pediatric cancer participants with treatment emergent anti-drug antibodies.
+[3] lists several combinations including N-803 + Atezolizumab, N-803 + Avelumab, and N-803 + Durvalumab.",
+Llama 3.1 8B,class_cross:pdl1_inhibitor,cards_filtered,1.0,0.8,rule too lenient,"['atezolizumab', 'avelumab']","The answer omitted durvalumab, which is a gold item.","Based on the context:
+
+Atezolizumab (TECENTRIQ) has 106 trials with an anti-drug antibody outcome [2] and 4 open-access papers about it [1].
+
+Avelumab (BAVENCIO) has 40 trials with an anti-drug antibody outcome [4] and 3 open-access papers about it [4].
+
+Durvalumab (IMFINZI) has 85 trials with an anti-drug antibody outcome [5] but only 3 open-access papers about it [5], so it does not meet both criteria.
+
+Therefore, the answer is: atezolizumab (TECENTRIQ), avelumab (BAVENCIO).",
+Llama 3.1 8B,class_cross:integrin_inhibitor,filtered,1.0,0.6667,rule too lenient,['vedolizumab'],"The answer only lists vedolizumab and omits natalizumab, so it does not include all gold items.","Based on the context:
+
+* Vedolizumab (ENTYVIO) has an open-access paper [5] and a clinical trial [7] that mentions anti-drug antibodies.
+* Natalizumab (TYSABRI) does not have an open-access paper about it, but it has a clinical trial [NCT02820493] that is mentioned in the context of Vedolizumab's trial.
+
+Therefore, the answer is: 
+1. Vedolizumab",
+Llama 3.1 8B,class_trials:cd20_antibody,vector,1.0,0.8571,rule too lenient,"['rituximab', 'ocrelizumab', 'ofatumumab']","The answer includes all gold antibodies but also adds Ublituximab, which is not in the gold list.","Ocrelizumab [6], Ofatumumab [9, 3], Rituximab [4, 5] and Ublituximab [8].",
+Llama 3.1 8B,class_trials:cd20_antibody,hybrid,1.0,0.8,rule too lenient,"['rituximab', 'ofatumumab']","The answer omitted ocrelizumab, a gold-listed CD20-directed antibody.","Based on the provided context, the following CD20-directed antibodies have at least one clinical trial with an anti-drug antibody (immunogenicity) outcome:
+
+1. Rituximab (MabThera) - [6] NCT02617485
+2. Ofatumumab (HuMax-CD20) - [9] NCT00394836
+
+Note that ocrelizumab is also a CD20-directed antibody, but the provided context only mentions its development and validation of an assay for neutralizing anti-drug antibodies in [7], not a clinical trial with an immunogenicity outcome.",
+Llama 3.1 8B,class_trials:cd20_antibody,filtered,1.0,0.8,rule too lenient,"['ocrelizumab', 'ofatumumab']","The answer omitted rituximab, a gold item, so it does not assert all required items.","Based on the provided context, the following CD20-directed antibodies have at least one clinical trial with an anti-drug antibody (immunogenicity) outcome:
+
+1. Ocrelizumab [5] (Study 1, Study 2, Study 3, and Study 5)
+2. Ofatumumab [6] (NCT03560739: A 12 Week Randomized Open Label Parallel Group Multicenter Study to Evaluate the Efficacy and Safety of Ofatumumab in Patients with Relapsing Multiple Sclerosis)
+
+Note that Rituximab is also a CD20-directed antibody, but it has its own separate clinical trial outcomes for immunogenicity [7].",
+Llama 3.1 8B,class_cross:cd20_antibody,graph,1.0,0.8,rule too lenient,"['ocrelizumab', 'ofatumumab']","The answer omitted rituximab, which is a gold-listed antibody that meets the criteria.","Based on the context, ocrelizumab (OCREVUS) has:
+
+* An open-access paper about it [3] (label:6a8a3f53-2062-48ff-9dbe-b939df133ca3)
+* 20 trials involving it with an anti-drug antibody outcome [2]
+
+Rituximab (RITUXAN) has:
+
+* An open-access paper about it [4]
+* 99 trials involving it, but only 97 of them have an anti-drug antibody outcome [4], so it does not meet the criteria.
+
+Ofatumumab (KESIMPTA) has:
+
+* An open-access paper about it [3] (label:6a8a3f53-2062-48ff-9dbe-b939df133ca3)
+* 12 trials involving it with an anti-drug antibody outcome [3]
+
+Therefore, the CD20-directed antibodies in this corpus that have both an open-access paper about them and a clinical trial with an anti-drug antibody outcome are ocrelizumab (OCREVUS) and ofatumumab (KESIMPTA).",
+Llama 3.1 8B,class_cross:cd20_antibody,graphrag,1.0,0.8,rule too lenient,"['ocrelizumab', 'ofatumumab']","The answer omitted rituximab, which is in the gold list.","Based on the context, ocrelizumab (OCREVUS) has:
+
+* An open-access paper about it [3] (label:6a8a3f53-2062-48ff-9dbe-b939df133ca3)
+* 20 trials involving it with an anti-drug antibody outcome [2]
+
+Rituximab (RITUXAN) has:
+
+* An open-access paper about it [4]
+* 99 trials involving it, but only 97 of them have an anti-drug antibody outcome [4], so rituximab does not meet the criteria.
+
+Ofatumumab (KESIMPTA) has:
+
+* An open-access paper about it [3] (label:6a8a3f53-2062-48ff-9dbe-b939df133ca3)
+* 12 trials involving it with an anti-drug antibody outcome [3]
+
+Therefore, the CD20-directed antibodies in this corpus that have both an open-access paper about them and a clinical trial with an anti-drug antibody outcome are ocrelizumab (OCREVUS) and ofatumumab (KESIMPTA).",
+Llama 3.1 8B,class_conditions:adc,graph,0.9839,1.0,rule too strict,"['Acquired Immunodeficiency Syndrome', 'Advanced Solid Tumor', 'Anemia, Refractory, with Excess of Blasts', 'Autosomal Dominant Lewy Body Parkinson Disease 4', 'B-Cell Lymphoma', 'Biliary Tract Neoplasms', 'Brain Neoplasms', 'Breast Neoplasms', 'Carcinoma', 'Carcinosarcoma', 'Colonic Neoplasms', 'Colorectal Neoplasms', 'Diabetes Mellitus, Insulin-Dependent, 12', 'Endometrial Neoplasms', 'Gastroesophageal Junction Adenocarcinoma', 'HER2-Positive Primary Breast Cancer', 'HER2-positive Breast Cancer', 'HER2-positive Gastric Cancer', 'Hematologic Diseases', 'Hepatocellular Carcinoma', 'Hodgkin Disease', 'Immune System Diseases', 'Immunoproliferative Disorders', 'Leukemia, Myeloid, Acute', 'Lung Neoplasms', 'Lymphatic Diseases', 'Lymphoma', 'Lymphoma, Large B-Cell, Diffuse', 'Lymphoma, Large-Cell, Anaplastic', 'Lymphoma, T-Cell, Cutaneous', 'Lymphoma, T-Cell, Peripheral', 'Lymphoproliferative Disorders', 'Melanoma', 'Metastatic Urothelial Cancer and Other Malignant Solid Tumors', 'Mycosis Fungoides', 'Myelodysplastic Syndromes', 'Neoplasm Metastasis', 'Neoplasms', 'Neoplasms by Histologic Type', 'Non-Hodgkin Lymphoma', 'Non-Small-Cell Lung Carcinoma', 'Ovarian Neoplasms', 'Pancreatic Neoplasms', 'Peripheral Nervous System Diseases', 'Precursor Cell Lymphoblastic Leukemia-Lymphoma', 'Primary Cutaneous Anaplastic Large Cell Lymphoma', 'Recurrence', 'Renal Cell Carcinoma', 'Residual Invasive Breast Cancer', 'Salivary Gland Neoplasms', 'Sarcoma', 'Solid Tumors', 'Squamous Cell Carcinoma of Head and Neck', 'Stomach Neoplasms', 'T-Cell Lymphoma', 'Transitional Cell Carcinoma', 'Triple Negative Breast Neoplasms', 'Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants', 'Urinary Bladder Neoplasms', 'Uterine Cervical Neoplasms', 'Uterine Neoplasms']",The answer lists exactly all 61 gold conditions with no extra items.,"According to [6], the following conditions were studied in the clinical trials involving antibody-drug conjugates:
+
+1. Acquired Immunodeficiency Syndrome
+2. Advanced Solid Tumor
+3. Anemia, Refractory, with Excess of Blasts
+4. Autosomal Dominant Lewy Body Parkinson Disease 4
+5. B-Cell Lymphoma
+6. Biliary Tract Neoplasms
+7. Brain Neoplasms
+8. Breast Neoplasms
+9. Carcinoma
+10. Carcinosarcoma
+11. Colonic Neoplasms
+12. Colorectal Neoplasms
+13. Diabetes Mellitus, Insulin-Dependent, 12
+14. Endometrial Neoplasms
+15. Gastroesophageal Junction Adenocarcinoma
+16. HER2-Positive Primary Breast Cancer
+17. HER2-positive Breast Cancer
+18. HER2-positive Gastric Cancer
+19. Hematologic Diseases
+20. Hepatocellular Carcinoma
+21. Hodgkin Disease
+22. Immune System Diseases
+23. Immunoproliferative Disorders
+24. Leukemia, Myeloid, Acute
+25. Lung Neoplasms
+26. Lymphatic Diseases
+27. Lymphoma
+28. Lymphoma, Large B-Cell, Diffuse
+29. Lymphoma, Large-Cell, Anaplastic
+30. Lymphoma, T-Cell, Cutaneous
+31. Lymphoma, T-Cell, Peripheral
+32. Lymphoproliferative Disorders
+33. Melanoma
+34. Metastatic Urothelial Cancer and Other Malignant Solid Tumors
+35. Mycosis Fungoides
+36. Myelodysplastic Syndromes
+37. Neoplasm Metastasis
+38. Neoplasms
+39. Neoplasms by Histologic Type
+40. Non-Hodgkin Lymphoma
+41. Non-Small-Cell Lung Carcinoma
+42. Ovarian Neoplasms
+43. Pancreatic Neoplasms
+44. Peripheral Nervous System Diseases
+45. Precursor Cell Lymphoblastic Leukemia-Lymphoma
+46. Primary Cutaneous Anaplastic Large Cell Lymphoma
+47. Recurrence
+48. Renal Cell Carcinoma
+49. Residual Invasive Breast Cancer
+50. Salivary Gland Neoplasms
+51. Sarcoma
+52. Solid Tumors
+53. Squamous Cell Carcinoma of Head and Neck
+54. Stomach Neoplasms
+55. T-Cell Lymphoma
+56. Transitional Cell Carcinoma
+57. Triple Negative Breast Neoplasms
+58. Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants
+59. Urinary Bladder Neoplasms
+60. Uterine Cervical Neoplasms
+61. Uterine Neoplasms",
+Llama 3.1 8B,class_conditions:adc,graphrag,0.9839,1.0,rule too strict,"['Acquired Immunodeficiency Syndrome', 'Advanced Solid Tumor', 'Anemia, Refractory, with Excess of Blasts', 'Autosomal Dominant Lewy Body Parkinson Disease 4', 'B-Cell Lymphoma', 'Biliary Tract Neoplasms', 'Brain Neoplasms', 'Breast Neoplasms', 'Carcinoma', 'Carcinosarcoma', 'Colonic Neoplasms', 'Colorectal Neoplasms', 'Diabetes Mellitus, Insulin-Dependent, 12', 'Endometrial Neoplasms', 'Gastroesophageal Junction Adenocarcinoma', 'HER2-Positive Primary Breast Cancer', 'HER2-positive Breast Cancer', 'HER2-positive Gastric Cancer', 'Hematologic Diseases', 'Hepatocellular Carcinoma', 'Hodgkin Disease', 'Immune System Diseases', 'Immunoproliferative Disorders', 'Leukemia, Myeloid, Acute', 'Lung Neoplasms', 'Lymphatic Diseases', 'Lymphoma', 'Lymphoma, Large B-Cell, Diffuse', 'Lymphoma, Large-Cell, Anaplastic', 'Lymphoma, T-Cell, Cutaneous', 'Lymphoma, T-Cell, Peripheral', 'Lymphoproliferative Disorders', 'Melanoma', 'Metastatic Urothelial Cancer and Other Malignant Solid Tumors', 'Mycosis Fungoides', 'Myelodysplastic Syndromes', 'Neoplasm Metastasis', 'Neoplasms', 'Neoplasms by Histologic Type', 'Non-Hodgkin Lymphoma', 'Non-Small-Cell Lung Carcinoma', 'Ovarian Neoplasms', 'Pancreatic Neoplasms', 'Peripheral Nervous System Diseases', 'Precursor Cell Lymphoblastic Leukemia-Lymphoma', 'Primary Cutaneous Anaplastic Large Cell Lymphoma', 'Recurrence', 'Renal Cell Carcinoma', 'Residual Invasive Breast Cancer', 'Salivary Gland Neoplasms', 'Sarcoma', 'Solid Tumors', 'Squamous Cell Carcinoma of Head and Neck', 'Stomach Neoplasms', 'T-Cell Lymphoma', 'Transitional Cell Carcinoma', 'Triple Negative Breast Neoplasms', 'Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants', 'Urinary Bladder Neoplasms', 'Uterine Cervical Neoplasms', 'Uterine Neoplasms']",The answer lists exactly all 61 gold conditions with no extra items.,"Based on the provided context, the following conditions were studied in the clinical trials involving antibody-drug conjugates:
+
+1. Acquired Immunodeficiency Syndrome [1]
+2. Advanced Solid Tumor [1]
+3. Anemia, Refractory, with Excess of Blasts [1]
+4. Autosomal Dominant Lewy Body Parkinson Disease 4 [1]
+5. B-Cell Lymphoma [1]
+6. Biliary Tract Neoplasms [1]
+7. Brain Neoplasms [1]
+8. Breast Neoplasms [1, 11]
+9. Carcinoma [1]
+10. Carcinosarcoma [1]
+11. Colonic Neoplasms [1]
+12. Colorectal Neoplasms [1]
+13. Diabetes Mellitus, Insulin-Dependent, 12 [1]
+14. Endometrial Neoplasms [1]
+15. Gastroesophageal Junction Adenocarcinoma [1]
+16. HER2-Positive Primary Breast Cancer [1, 11]
+17. HER2-positive Breast Cancer [1]
+18. HER2-positive Gastric Cancer [1]
+19. Hematologic Diseases [1]
+20. Hepatocellular Carcinoma [1]
+21. Hodgkin Disease [1]
+22. Immune System Diseases [1]
+23. Immunoproliferative Disorders [1]
+24. Leukemia, Myeloid, Acute [1]
+25. Lung Neoplasms [1]
+26. Lymphatic Diseases [1]
+27. Lymphoma [1]
+28. Lymphoma, Large B-Cell, Diffuse [1]
+29. Lymphoma, Large-Cell, Anaplastic [1]
+30. Lymphoma, T-Cell, Cutaneous [1]
+31. Lymphoma, T-Cell, Peripheral [1]
+32. Lymphoproliferative Disorders [1]
+33. Melanoma [1]
+34. Metastatic Urothelial Cancer and Other Malignant Solid Tumors [1]
+35. Mycosis Fungoides [1]
+36. Myelodysplastic Syndromes [1]
+37. Neoplasm Metastasis [1]
+38. Neoplasms [1, 9]
+39. Neoplasms by Histologic Type [1]
+40. Non-Hodgkin Lymphoma [1]
+41. Non-Small-Cell Lung Carcinoma [1]
+42. Ovarian Neoplasms [1]
+43. Pancreatic Neoplasms [1]
+44. Peripheral Nervous System Diseases [1]
+45. Precursor Cell Lymphoblastic Leukemia-Lymphoma [1]
+46. Primary Cutaneous Anaplastic Large Cell Lymphoma [1]
+47. Recurrence [1]
+48. Renal Cell Carcinoma [1]
+49. Residual Invasive Breast Cancer [1]
+50. Salivary Gland Neoplasms [1]
+51. Sarcoma [1]
+52. Solid Tumors [1]
+53. Squamous Cell Carcinoma of Head and Neck [1]
+54. Stomach Neoplasms [1]
+55. T-Cell Lymphoma [1]
+56. Transitional Cell Carcinoma [1]
+57. Triple Negative Breast Neoplasms [1]
+58. Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants [1]
+59. Urinary Bladder Neoplasms [1]
+60. Uterine Cervical Neoplasms [1]
+61. Uterine Neoplasms [1]
+
+Note that some of these conditions may not be directly related to the specific antibody-drug conjugates mentioned in the context (ado-trastuzumab emtansine, fam-trastuzumab deruxtecan, brentuximab vedotin, enfortumab vedotin), but they were all studied in clinical trials involving these drugs.",
+Llama 3.1 8B,class_cross:adc,graphrag,0.8,1.0,rule too strict,"['ado-trastuzumab emtansine', 'enfortumab vedotin']",The answer lists exactly the two gold ADCs and no additional items.,"Based on the context, the answer is:
+
+ado-trastuzumab emtansine (KADCYLA) [2] and enfortumab vedotin (PADCEV) [4]
+
+Both have an open-access paper about them ([3] mentions no open-access papers for brentuximab vedotin, but it's actually mentioned in [4] that enfortumab vedotin has 1 open-access paper), and both have clinical trials with anti-drug antibody outcomes (ado-trastuzumab emtansine has 14 trials with anti-drug antibody outcomes [2], and enfortumab vedotin has 13 trials with anti-drug antibody outcomes [4]).",
+Llama 3.1 8B,label_ada:secukinumab,hybrid_long,1.0,0.0,LLM grader error,less than 1%,The answer gives 'less than 1%' which does not match the accepted percentages of 1% or 1.2%.,"According to [1], less than 1% of subjects treated with COSENTYX developed antibodies to secukinumab in up to 52 weeks of treatment. 
+
+According to [2], approximately 8% of the subjects who developed ADA (anti-drug antibodies) developed neutralizing antibodies.
+
+According to [12], the incidence of treatment-emergent anti-drug antibodies was low with secukinumab across all studies, but no specific percentage is mentioned.
+
+According to [1] and [2], in up to 52 weeks of treatment with subcutaneous COSENTYX in controlled trials in adult patients with PsO, PsA, AS, nr-axSpA, HS, and in pediatric patients with PsO, JPsA and ERA, the incidence of ADA formation was less than 1% (25 of 6268 total of subjects treated with COSENTYX).
+
+Therefore, according to [1], the percentage of patients who developed anti-drug antibodies is less than 1%.",
+Llama 3.1 8B,label_ada:ixekizumab,hybrid_long,1.0,0.0,LLM grader error,[],"The answer gives a range of percentages rather than a single percentage, so no single asserted value matches the gold list.","According to [1] Plaque Psoriasis Population, approximately 22% of subjects treated with TALTZ at the recommended dosing regimen developed antibodies to ixekizumab during the 60-week treatment period.
+
+According to [2] Ankylosing Spondylitis Population, 5.2% developed anti-drug antibodies.
+
+According to [4] Non-radiographic Axial Spondyloarthritis Population, 8.9% developed anti-drug antibodies.
+
+According to [5] Psoriatic Arthritis Population, 11% developed anti-drug antibodies.
+
+Therefore, the answer is: At least 5.2%, up to 22%.",
+Llama 3.1 8B,target:bimekizumab,hybrid_long,1.0,0.0,LLM grader error,"IL-17A, IL-17F, and IL-17-AF cytokines","The answer adds IL-17-AF, which is not part of the gold target list","[12] states that ""Bimekizumab-bkzx inhibits the release of proinflammatory cytokines and chemokines by selectively binding to human interleukin 17A (IL-17A), interleukin 17F (IL-17F), and interleukin 17-AF cytokines, and inhibits their interaction with the IL-17 receptor complex.""
+
+Therefore, the molecular target of bimekizumab is IL-17A, IL-17F, and IL-17-AF cytokines.",
+Llama 3.1 8B,target:ocrelizumab,hybrid_long,1.0,0.0,unclear,CD20-expressing B-cells,"The answer states ""CD20-expressing B-cells"" rather than the molecular target name CD20 alone.",CD20-expressing B-cells [1].,
+Llama 3.1 8B,class_trials:il17_inhibitor,hybrid_long,0.6667,1.0,rule too strict,"['secukinumab', 'ixekizumab', 'brodalumab', 'bimekizumab']",The answer lists exactly the four IL-17 inhibitors from the gold set and no additional items.,"[9] (trial:NCT03210259 - NCT03210259: The VOLTAIRE-X Trial Looks at the Effect of Switching Between Humir)
+[10] (label:77c4b13e-7df3-42d4-81db-3d0cddb7f67a - COSENTYX (secukinumab) US prescribing information)
+[11] (label:b4c2c9dc-a0bb-4d64-a667-a67ebe88392d - CIMZIA (certolizumab pegol) US prescribing information)
+[12] (label:4347ae1f-d397-4f18-8b70-03897e1c054a - LIBTAYO (cemiplimab) US prescribing information)
+[13] (label:b4c2c9dc-a0bb-4d64-a667-a67ebe88392d - CIMZIA (certolizumab pegol) US prescribing information)
+[14] (paper:PMC8172642 - BAFF predicts immunogenicity in older patients with rheumatoid arthritis treated)
+[15] (label:77c4b13e-7df3-42d4-81db-3d0cddb7f67a - COSENTYX (secukinumab) US prescribing information)
+[16] (paper:PMC12943235 - Aptamers Targeting IL17A and Its Receptor Suppress IL17 Signaling in Different C)
+[20] (trial:NCT06398652 - NCT06398652: Comparative Study of CMAB015 and Secukinumab for Patients With Mode)
+[21] (label:b4c2c9dc-a0bb-4d64-a667-a67ebe88392d - CIMZIA (certolizumab pegol) US prescribing information)
+[22] (label:f570b9c4-6846-4de2-abfa-4d0a4ae4e394 - OPDIVO (nivolumab) US prescribing information)
+[23] (trial:NCT04699643 - NCT04699643: FGFR4 Inhibitor EVER4010001 in Combination With PD-1 Inhibitor Pemb)
+[24] (trial:NCT03637491 - NCT03637491: A Study of Avelumab, Binimetinib and Talazoparib in Patients With L)
+[25] (label:b4c2c9dc-a0bb-4d64-a667-a67ebe88392d - CIMZIA (certolizumab pegol) US prescribing information)
+[26] (trial:NCT04340076 - NCT04340076: Dose Reduction of IL17 and IL23 Inhibitors in Psoriasis)
+[27] (trial:NCT03192943 - NCT03192943: A Study of BMS-986205 Given in Combination With Nivolumab in Patien)
+
+The following IL-17 inhibitors have at least one clinical trial with an anti-drug antibody (immunogenicity) outcome:
+
+1. Secukinumab
+2. Brodalumab
+3. Ixekizumab
+4. Bimekizumab",
+Llama 3.1 8B,class_label_nab:cd20_antibody,hybrid_long,0.3333,1.0,unclear,['ocrelizumab'],"The answer correctly asserts ocrelizumab as the only CD20-directed antibody with a US label reporting a neutralizing antibody figure, matching the gold list and not adding any extra items.","Based on the provided context, the following CD20-directed antibodies have US labels that report a figure for neutralizing antibodies:
+
+1. Ocrelizumab (label:ac96658a-d7dc-4c7c-8928-2adcdf4318b2 - TALTZ (ixekizumab) US prescribing information) [26] reports 45% of subjects who developed antibodies to certolizumab pegol had neutralizing antibodies.
+2. Rituximab is not explicitly mentioned, but ocrelizumab is compared to rituximab in trial:NCT05834855 - NCT05834855: Non-inferiority Study of Rituximab Compared to Ocrelizumab in Relap [25]
+3. Not found in the provided sources for rituximab.
+
+However, ocrelizumab is mentioned in label:f570b9c4-6846-4de2-abfa-4d0a4ae4e394 - OPDIVO (nivolumab) US prescribing information [4] as having neutralizing antibodies reported among the subset of patients positive for ADA.
+
+Therefore, ocrelizumab is the only CD20-directed antibody with a US label that reports a figure for neutralizing antibodies.",
+gpt-oss-120b,label_ada:secukinumab,vector,1.0,0.0,LLM grader error,Less than 1 %,"The answer states ""Less than 1%"", which does not match the accepted percentages of 1% or 1.2%.",Less than 1 % of patients treated with COSENTYX developed anti‑drug antibodies [1].,
+gpt-oss-120b,label_ada:secukinumab,hybrid,1.0,0.0,LLM grader error,Less than 1 %,"The answer states ""Less than 1%"", which does not match the accepted percentages of 1% or 1.2%.",Less than 1 % of patients treated with COSENTYX developed anti‑drug antibodies [1].,
+gpt-oss-120b,label_ada:secukinumab,filtered,1.0,0.0,LLM grader error,Less than 1%,"The answer states ""Less than 1%"" which does not match the accepted percentages of 1% or 1.2%.",Less than 1 % of patients treated with COSENTYX (secukinumab) developed anti‑drug antibodies [1].,
+gpt-oss-120b,label_ada:secukinumab,cards,1.0,0.0,LLM grader error,Less than 1 %,"The answer gives 'Less than 1 %', which does not exactly match the accepted percentages of 1 or 1.2.",Less than 1 % of patients treated with COSENTYX developed anti‑drug antibodies [1].,
+gpt-oss-120b,label_ada:secukinumab,cards_filtered,1.0,0.0,LLM grader error,Less than 1 %,"The answer states ""Less than 1%"", which does not match the accepted percentages of 1 or 1.2.",Less than 1 % of patients treated with COSENTYX developed anti‑drug antibodies according to the US label【1】.,
+gpt-oss-120b,label_ada:secukinumab,graph,1.0,0.0,LLM grader error,Less than 1 %,"The answer states ""Less than 1%"" which does not match the accepted percentages of 1% or 1.2%.",Less than 1 % of patients treated with COSENTYX (secukinumab) developed anti‑drug antibodies in up to 52 weeks of treatment【2†L1-L2】【19†L4-L7】.,
+gpt-oss-120b,label_ada:secukinumab,graphrag,1.0,0.0,LLM grader error,Less than 1 %,The answer gives 'Less than 1 %' which does not match the accepted percentages of 1 or 1.2.,Less than 1 % of patients treated with COSENTYX (secukinumab) developed anti‑drug antibodies according to the US label【3†L1-L2】【19†L4-L7】.,
+gpt-oss-120b,label_ada:ustekinumab,vector,1.0,0.0,LLM grader error,6 to 12.4 %,"The answer’s first reported value is a range (6 to 12.4 %), which does not match any single accepted percentage in the gold list.",Approximately 6 to 12.4 % of subjects with plaque psoriasis or psoriatic arthritis developed anti‑drug antibodies; 2.9 % of subjects with Crohn’s disease and 4.6 % of subjects with ulcerative colitis developed anti‑drug antibodies【1†L1-L4】【2†L2-L4】.,
+gpt-oss-120b,label_ada:risankizumab,filtered,1.0,0.0,LLM grader error,[],The answer lists several percentages instead of providing a single percentage as required.,"The US label reports the following incidences of anti‑drug antibodies (ADAs) for each studied indication:
+
+* **Moderate‑to‑Severe Plaque Psoriasis (adults)** – ≈ 24 % (263/1,079) [1]  
+* **Moderate‑to‑Severe Plaque Psoriasis (pediatric ≥ 6 yr)** – ≈ 15 % (13/88) [1]  
+* **Active Psoriatic Arthritis** – ≈ 12.1 % (79/652) [2]  
+* **Moderately to Severely Active Ulcerative Colitis** – ≈ 8.9 % (8/90) with the 180 mg maintenance regimen [3]  
+* **Moderately to Severely Active Ulcerative Colitis** – ≈ 4.4 % (4/91) with the 360 mg maintenance regimen [3]  
+* **Moderately to Severely Active Crohn’s Disease (IV induction + 360 mg maintenance)** – ≈ 3.4 % (2/58) [4]  
+* **Moderately to Severely Active Crohn’s Disease (IV induction + 180 mg maintenance)** – 0 % (0/57) [4]  
+* **Moderately to Severely Active Crohn’s Disease (SC induction)** – ≈ 1.6 % (3/191) [4]
+
+These are all the percentages of patients who developed anti‑drug antibodies that are reported in the SKYRIZI US prescribing information.",
+gpt-oss-120b,target:natalizumab,vector,1.0,0.0,LLM grader error,β4,"The answer states the target is β4, but the gold answer expects α4 (alpha4).","Natalizumab targets the α4‑subunit of the α4β1 and α4β7 integrins (i.e., α4‑integrin) on leukocytes【2】.",
+gpt-oss-120b,target:natalizumab,hybrid,1.0,0.0,LLM grader error,β14-integrin,"The answer gives β14-integrin, but the gold target is α4 (alpha4) integrin.",Natalizumab binds to the α4‑integrin – specifically the α4 subunit of the α4β1 and α4β7 integrins expressed on leukocytes【2】.,
+gpt-oss-120b,target:natalizumab,graph,1.0,0.0,LLM grader error,β4 integrin,"The answer states the target is β4 integrin, which does not match the gold target α4 (alpha‑4) integrin.",Natalizumab targets the α4 integrin (the α4‑subunit of the α4β1 and α4β7 integrins)【1】.,
+gpt-oss-120b,target:fam-trastuzumab deruxtecan,cards,1.0,0.0,LLM grader error,HER2‥5‥2,"The answer includes extra characters beyond the exact target name HER2, so it does not match the gold target.",The molecular target of fam‑trastuzumab deruxtecan is HER2【5】【2】.,
+gpt-oss-120b,target:brentuximab vedotin,filtered,1.0,0.0,LLM grader error,CD30¹¹,"The answer gives 'CD30¹¹', which does not exactly match the gold target 'CD30'.",The molecular target of brentuximab vedotin is CD30【11】.,
+gpt-oss-120b,target:brentuximab vedotin,graph,1.0,0.0,LLM grader error,CD30¹¹,"The answer gives ""CD30¹¹"", which does not exactly match the gold target ""CD30"".",The molecular target of brentuximab vedotin is CD30【1】.,
+gpt-oss-120b,class_conditions:il17_inhibitor,cypher,1.0,0.9744,LLM grader error,"['Amyloid Plaque', 'Ankylosing Spondylitis', 'Arthritis', 'Axial Spondyloarthritis', 'Dermatitis', 'Healthy', 'Healthy Volunteers', 'Hidradenitis Suppurativa', 'Juvenile Arthritis', 'Papulosquamous Skin Diseases', 'Plaque-type Psoriasis', 'Pruritis', 'Psoriasis', 'Psoriasis Vulgaris', 'Psoriatic Arthritis', 'Rheumatoid Arthritis', 'Rotator Cuff Tendinopathy', 'Skin Diseases', 'Spondylarthritis', 'Tendinopathy']",The answer lists exactly all gold‑listed conditions with no extra items.,"The clinical‑trial corpus includes the following conditions studied with IL‑17 inhibitors:
+
+- Amyloid Plaque  
+- Ankylosing Spondylitis  
+- Arthritis  
+- Axial Spondyloarthritis  
+- Dermatitis  
+- Healthy  
+- Healthy Volunteers  
+- Hidradenitis Suppurativa  
+- Juvenile Arthritis  
+- Papulosquamous Skin Diseases  
+- Plaque‑type Psoriasis  
+- Pruritus  
+- Psoriasis  
+- Psoriasis Vulgaris  
+- Psoriatic Arthritis  
+- Rheumatoid Arthritis  
+- Rotator Cuff Tendinopathy  
+- Skin Diseases  
+- Spondylarthritis  
+- Tendinopathy  
+
+[1]",
+gpt-oss-120b,class_cross:il17_inhibitor,cards,0.8571,1.0,rule too strict,"['secukinumab', 'ixekizumab', 'brodalumab']",The answer lists exactly the three IL‑17 inhibitors required by the gold answer and no additional items.,"The IL‑17 inhibitors that have at least one open‑access paper **and** at least one trial reporting an anti‑drug‑antibody (immunogenicity) outcome are:
+
+- **secukinumab (COSENTYX)** – 5 open‑access papers; 21 of 22 trials with an ADA outcome【1】  
+- **ixekizumab (TALTZ)** – 3 open‑access papers; 8 of 9 trials with an ADA outcome【1】  
+- **brodalumab (SILIQ)** – 2 open‑access papers; 3 of 3 trials with an ADA outcome【1】
+
+*Bimekizumab (BIMZELX) has no open‑access papers, so it does not meet both criteria.*",
+gpt-oss-120b,class_cross:il17_inhibitor,cards_filtered,0.8571,1.0,rule too strict,"['secukinumab', 'ixekizumab', 'brodalumab']",The answer lists exactly the three gold IL-17 inhibitors and no additional items.,"The IL‑17 inhibitors that have (a) at least one open‑access paper in this corpus **and** (b) at least one clinical trial reporting an anti‑drug antibody (immunogenicity) outcome are:
+
+- **Secukinumab (COSENTYX)** – 5 open‑access papers and 21 trials with an anti‑drug antibody outcome【1】  
+- **Ixekizumab (TALTZ)** – 3 open‑access papers and 8 trials with an anti‑drug antibody outcome【1】  
+- **Brodalumab (SILIQ)** – 2 open‑access papers and 3 trials with an anti‑drug antibody outcome【1】
+
+Bimekizumab lacks any open‑access paper, so it does not meet both criteria.",
+gpt-oss-120b,class_cross:il17_inhibitor,graphrag,0.8571,1.0,rule too strict,"['secukinumab', 'ixekizumab', 'brodalumab']",The answer lists exactly the three IL‑17 inhibitors from the gold set and no additional items.,"The IL‑17 inhibitors that have **both** an open‑access paper in this corpus **and** at least one trial reporting an anti‑drug‑antibody (immunogenicity) outcome are:
+
+- **Brodalumab (SILIQ)** – 2 open‑access papers and 3 trials, all with anti‑drug‑antibody outcomes【3】  
+- **Ixekizumab (TALTZ)** – 3 open‑access papers and 9 trials (8 with anti‑drug‑antibody outcomes)【4】  
+- **Secukinumab (COSENTYX)** – 5 open‑access papers and 22 trials (21 with anti‑drug‑antibody outcomes)【5】
+
+(​Bimekizumab has anti‑drug‑antibody outcomes but no open‑access paper【2】.)",
+gpt-oss-120b,class_trials:il23_p19_inhibitor,vector,1.0,0.0,rule too lenient,[],"The answer asserts that none of the listed IL-23 p19 inhibitors have an immunogenicity outcome, missing all gold items.","None of the IL‑23 p19 inhibitors mentioned in the provided sources (risankizumab, tildrakizumab, mirikizumab, guselkumab) are linked to a clinical trial that reports an anti‑drug‑antibody (immunogenicity) outcome. The only trial with an immunogenicity endpoint in the corpus involves M923, which is not identified as one of these IL‑23 p19 inhibitors. [9]",
+gpt-oss-120b,class_trials:il12_23_inhibitor,filtered,1.0,0.0,LLM grader error,['ustekinumb'],"The gold item key is misspelled; it should be 'ustekinumab', so the answer does not correctly assert the gold item.",Ustekinumab (STELARA) – the IL‑12/IL‑23 p40‑targeting monoclonal antibody – has clinical trial data reporting anti‑drug antibody (immunogenicity) outcomes【7†L1-L5】【8†L1-L5】.,
+gpt-oss-120b,class_sponsors_p3:il12_23_inhibitor,cards,1.0,0.9091,LLM grader error,"['Amgen', 'Biocon Biologics UK Ltd', 'Janssen Pharmaceutical K.K.', 'Janssen Scientific Affairs, LLC', 'LEO Pharma']","All gold sponsors are listed but an extra item (""—6—"") is also asserted, so the list is not exact.","Amgen; Biocon Biologics UK Ltd; Janssen Pharmaceutical K.K.; Janssen Scientific Affairs, LLC; LEO Pharma【6】",
+gpt-oss-120b,class_conditions:cd20_antibody,graphrag,1.0,0.9928,LLM grader error,"['Advanced Malignancies', 'Aggressive B-Cell Non-Hodgkin Lymphoma', 'Anti-Neutrophil Cytoplasmic Antibody-Associated Vasculitis', 'Autoimmune Diseases of the Nervous System', 'B-Cell Leukemia', 'B-Cell Lymphoma', 'B-Cell Malignancies', 'CNS Demyelinating Autoimmune Diseases', 'COVID-19', 'Chronic Fatigue Syndrome', 'Chronic Progressive Multiple Sclerosis', 'Combination Therapy', 'Demyelinating Diseases', 'EMB07', 'Follicular Lymphoma', 'Glomerulonephritis Rapidly Progressive', 'Gout', 'Granulomatosis with Polyangiitis', 'Hematologic Diseases', 'Hematologic Neoplasms', 'Hodgkin Disease', 'Hypophosphatasia', 'Immunoproliferative Disorders', 'Indolent B-Cell Non-Hodgkin Lymphoma', 'Intraocular Lymphoma', 'Kidney Transplantation in Highly Sensitized Patients', 'Large B-Cell Lymphoma', 'Leukemia', 'Leukemia, Lymphocytic, Chronic, B-Cell', 'Leukemia, Myeloid, Acute', 'Lymphatic Diseases', 'Lymphoma', 'Lymphoma, B-Cell, Marginal Zone', 'Lymphoma, Large B-Cell, Diffuse', 'Lymphoma, Large-Cell, Anaplastic', 'Lymphoma, T-Cell, Cutaneous', 'Lymphoma, T-Cell, Peripheral', 'Lymphoproliferative Disorders', 'Mantle-Cell Lymphoma', 'Melanoma', 'Membranous Glomerulonephritis', 'Mucopolysaccharidoses', 'Mucopolysaccharidosis II', 'Multiple Myeloma', 'Multiple Sclerosis', 'Myelodysplastic Syndromes', 'Myeloproliferative Disorders', 'Neoplasms', 'Nephrotic Syndrome', 'Nervous System Diseases', 'Non-Hodgkin Lymphoma', 'Non-Small-Cell Lung Carcinoma', 'Pemphigus', 'Plasma Cell Neoplasms', 'Primary Membranous Nephropathy', 'Recurrence', 'Relapsing Multiple Sclerosis', 'Relapsing Multiple Sclerosis (RMS)', 'Relapsing-Remitting Multiple Sclerosis', 'Renal Cell Carcinoma', 'Rheumatic Diseases', 'Rheumatoid Arthritis', 'Small Cell Lung Carcinoma', 'Squamous Cell Carcinoma of Head and Neck', 'Systematic Lupus Erythematosus', 'T-Cell Lymphoma', 'Thrombotic Thrombocytopenic Purpura', 'Type 1F Charcot-Marie-Tooth disease', 'Waldenstrom Macroglobulinemia', 'phaseI/II']",The answer lists exactly all gold‑listed conditions and no additional ones.,"The clinical‑trial corpus includes the following conditions for studies that involve CD20‑directed antibodies (rituximab, ocrelizumab, ofatumumab) [1]:
+
+Advanced Malignancies; Aggressive B‑Cell Non‑Hodgkin Lymphoma; Anti‑Neutrophil Cytoplasmic Antibody‑Associated Vasculitis; Autoimmune Diseases of the Nervous System; B‑Cell Leukemia; B‑Cell Lymphoma; B‑Cell Malignancies; CNS Demyelinating Autoimmune Diseases; COVID‑19; Chronic Fatigue Syndrome; Chronic Progressive Multiple Sclerosis; Combination Therapy; Demyelinating Diseases; EMB07; Follicular Lymphoma; Glomerulonephritis Rapidly Progressive; Gout; Granulomatosis with Polyangiitis; Hematologic Diseases; Hematologic Neoplasms; Hodgkin Disease; Hypophosphatasia; Immunoproliferative Disorders; Indolent B‑Cell Non‑Hodgkin Lymphoma; Intraocular Lymphoma; Kidney Transplantation in Highly Sensitized Patients; Large B‑Cell Lymphoma; Leukemia; Leukemia, Lymphocytic, Chronic, B‑Cell; Leukemia, Myeloid, Acute; Lymphatic Diseases; Lymphoma; Lymphoma, B‑Cell, Marginal Zone; Lymphoma, Large B‑Cell, Diffuse; Lymphoma, Large‑Cell, Anaplastic; Lymphoma, T‑Cell, Cutaneous; Lymphoma, T‑Cell, Peripheral; Lymphoproliferative Disorders; Mantle‑Cell Lymphoma; Melanoma; Membranous Glomerulonephritis; Mucopolysaccharidoses; Mucopolysaccharidosis II; Multiple Myeloma; Multiple Sclerosis; Myelodysplastic Syndromes; Myeloproliferative Disorders; Neoplasms; Nephrotic Syndrome; Nervous System Diseases; Non‑Hodgkin Lymphoma; Non‑Small‑Cell Lung Carcinoma; Pemphigus; Plasma Cell Neoplasms; Primary Membranous Nephropathy; Recurrence; Relapsing Multiple Sclerosis; Relapsing Multiple Sclerosis (RMS); Relapsing‑Remitting Multiple Sclerosis; Renal Cell Carcinoma; Rheumatic Diseases; Rheumatoid Arthritis; Small Cell Lung Carcinoma; Squamous Cell Carcinoma of Head and Neck; Systemic Lupus Erythematosus; T‑Cell Lymphoma; Thrombotic Thrombocytopenic Purpura; Type 1F Charcot‑Marie‑Tooth disease; Waldenstrom Macroglobulinemia; phaseI/II.",
+gpt-oss-120b,class_conditions:adc,graph,0.9839,1.0,rule too strict,"['Acquired Immunodeficiency Syndrome', 'Advanced Solid Tumor', 'Anemia, Refractory, with Excess of Blasts', 'Autosomal Dominant Lewy Body Parkinson Disease 4', 'B-Cell Lymphoma', 'Biliary Tract Neoplasms', 'Brain Neoplasms', 'Breast Neoplasms', 'Carcinoma', 'Carcinosarcoma', 'Colonic Neoplasms', 'Colorectal Neoplasms', 'Diabetes Mellitus, Insulin-Dependent, 12', 'Endometrial Neoplasms', 'Gastroesophageal Junction Adenocarcinoma', 'HER2-Positive Primary Breast Cancer', 'HER2-positive Breast Cancer', 'HER2-positive Gastric Cancer', 'Hematologic Diseases', 'Hepatocellular Carcinoma', 'Hodgkin Disease', 'Immune System Diseases', 'Immunoproliferative Disorders', 'Leukemia, Myeloid, Acute', 'Lung Neoplasms', 'Lymphatic Diseases', 'Lymphoma', 'Lymphoma, Large B-Cell, Diffuse', 'Lymphoma, Large-Cell, Anaplastic', 'Lymphoma, T-Cell, Cutaneous', 'Lymphoma, T-Cell, Peripheral', 'Lymphoproliferative Disorders', 'Melanoma', 'Metastatic Urothelial Cancer and Other Malignant Solid Tumors', 'Mycosis Fungoides', 'Myelodysplastic Syndromes', 'Neoplasm Metastasis', 'Neoplasms', 'Neoplasms by Histologic Type', 'Non-Hodgkin Lymphoma', 'Non-Small-Cell Lung Carcinoma', 'Ovarian Neoplasms', 'Pancreatic Neoplasms', 'Peripheral Nervous System Diseases', 'Precursor Cell Lymphoblastic Leukemia-Lymphoma', 'Primary Cutaneous Anaplastic Large Cell Lymphoma', 'Recurrence', 'Renal Cell Carcinoma', 'Residual Invasive Breast Cancer', 'Salivary Gland Neoplasms', 'Sarcoma', 'Solid Tumors', 'Squamous Cell Carcinoma of Head and Neck', 'Stomach Neoplasms', 'T-Cell Lymphoma', 'Transitional Cell Carcinoma', 'Triple Negative Breast Neoplasms', 'Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants', 'Urinary Bladder Neoplasms', 'Uterine Cervical Neoplasms', 'Uterine Neoplasms']",The answer lists exactly all gold conditions with no additional items.,"The clinical‑trial corpus that includes the antibody‑drug conjugates (ado‑trastuzumab emtansine, fam‑trastuzumab deruxtecan, brentuximab vedotin, enfortumab vedotin) studied the following conditions [6]:
+
+Acquired Immunodeficiency Syndrome; Advanced Solid Tumor; Anemia, Refractory, with Excess of Blasts; Autosomal Dominant Lewy Body Parkinson Disease 4; B‑Cell Lymphoma; Biliary Tract Neoplasms; Brain Neoplasms; Breast Neoplasms; Carcinoma; Carcinosarcoma; Colonic Neoplasms; Colorectal Neoplasms; Diabetes Mellitus, Insulin‑Dependent, 12; Endometrial Neoplasms; Gastroesophageal Junction Adenocarcinoma; HER2‑Positive Primary Breast Cancer; HER2‑positive Breast Cancer; HER2‑positive Gastric Cancer; Hematologic Diseases; Hepatocellular Carcinoma; Hodgkin Disease; Immune System Diseases; Immunoproliferative Disorders; Leukemia, Myeloid, Acute; Lung Neoplasms; Lymphatic Diseases; Lymphoma; Lymphoma, Large B‑Cell, Diffuse; Lymphoma, Large‑Cell, Anaplastic; Lymphoma, T‑Cell, Cutaneous; Lymphoma, T‑Cell, Peripheral; Lymphoproliferative Disorders; Melanoma; Metastatic Urothelial Cancer and Other Malignant Solid Tumors; Mycosis Fungoides; Myelodysplastic Syndromes; Neoplasm Metastasis; Neoplasms; Neoplasms by Histologic Type; Non‑Hodgkin Lymphoma; Non‑Small‑Cell Lung Carcinoma; Ovarian Neoplasms; Pancreatic Neoplasms; Peripheral Nervous System Diseases; Precursor Cell Lymphoblastic Leukemia‑Lymphoma; Primary Cutaneous Anaplastic Large Cell Lymphoma; Recurrence; Renal Cell Carcinoma; Residual Invasive Breast Cancer; Salivary Gland Neoplasms; Sarcoma; Solid Tumors; Squamous Cell Carcinoma of Head and Neck; Stomach Neoplasms; T‑Cell Lymphoma; Transitional Cell Carcinoma; Triple Negative Breast Neoplasms; Unrespectable Locally Advanced and/or Metastatic HER2‑Positive Breast Cancer Participants; Urinary Bladder Neoplasms; Uterine Cervical Neoplasms; Uterine Neoplasms.",
+gpt-oss-120b,class_conditions:adc,cypher,0.9839,1.0,rule too strict,"['Acquired Immunodeficiency Syndrome', 'Advanced Solid Tumor', 'Anemia, Refractory, with Excess of Blasts', 'Autosomal Dominant Lewy Body Parkinson Disease 4', 'B-Cell Lymphoma', 'Biliary Tract Neoplasms', 'Brain Neoplasms', 'Breast Neoplasms', 'Carcinoma', 'Carcinosarcoma', 'Colonic Neoplasms', 'Colorectal Neoplasms', 'Diabetes Mellitus, Insulin-Dependent, 12', 'Endometrial Neoplasms', 'Gastroesophageal Junction Adenocarcinoma', 'HER2-Positive Primary Breast Cancer', 'HER2-positive Breast Cancer', 'HER2-positive Gastric Cancer', 'Hematologic Diseases', 'Hepatocellular Carcinoma', 'Hodgkin Disease', 'Immune System Diseases', 'Immunoproliferative Disorders', 'Leukemia, Myeloid, Acute', 'Lung Neoplasms', 'Lymphatic Diseases', 'Lymphoma', 'Lymphoma, Large B-Cell, Diffuse', 'Lymphoma, Large-Cell, Anaplastic', 'Lymphoma, T-Cell, Cutaneous', 'Lymphoma, T-Cell, Peripheral', 'Lymphoproliferative Disorders', 'Melanoma', 'Metastatic Urothelial Cancer and Other Malignant Solid Tumors', 'Mycosis Fungoides', 'Myelodysplastic Syndromes', 'Neoplasm Metastasis', 'Neoplasms', 'Neoplasms by Histologic Type', 'Non-Hodgkin Lymphoma', 'Non-Small-Cell Lung Carcinoma', 'Ovarian Neoplasms', 'Pancreatic Neoplasms', 'Peripheral Nervous System Diseases', 'Precursor Cell Lymphoblastic Leukemia-Lymphoma', 'Primary Cutaneous Anaplastic Large Cell Lymphoma', 'Recurrence', 'Renal Cell Carcinoma', 'Residual Invasive Breast Cancer', 'Salivary Gland Neoplasms', 'Sarcoma', 'Solid Tumors', 'Squamous Cell Carcinoma of Head and Neck', 'Stomach Neoplasms', 'T-Cell Lymphoma', 'Transitional Cell Carcinoma', 'Triple Negative Breast Neoplasms', 'Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants', 'Urinary Bladder Neoplasms', 'Uterine Cervical Neoplasms', 'Uterine Neoplasms']",The answer lists exactly all the gold‑listed conditions and no additional ones.,"The clinical‑trial corpus for antibody‑drug conjugates includes studies of the following 61 conditions:
+
+Acquired Immunodeficiency Syndrome; Advanced Solid Tumor; Anemia, Refractory, with Excess of Blasts; Autosomal Dominant Lewy Body Parkinson Disease 4; B‑Cell Lymphoma; Biliary Tract Neoplasms; Brain Neoplasms; Breast Neoplasms; Carcinoma; Carcinosarcoma; Colonic Neoplasms; Colorectal Neoplasms; Diabetes Mellitus, Insulin‑Dependent, 12; Endometrial Neoplasms; Gastroesophageal Junction Adenocarcinoma; HER2‑Positive Primary Breast Cancer; HER2‑positive Breast Cancer; HER2‑positive Gastric Cancer; Hematologic Diseases; Hepatocellular Carcinoma; Hodgkin Disease; Immune System Diseases; Immunoproliferative Disorders; Leukemia, Myeloid, Acute; Lung Neoplasms; Lymphatic Diseases; Lymphoma; Lymphoma, Large B‑Cell, Diffuse; Lymphoma, Large‑Cell, Anaplastic; Lymphoma, T‑Cell, Cutaneous; Lymphoma, T‑Cell, Peripheral; Lymphoproliferative Disorders; Melanoma; Metastatic Urothelial Cancer and Other Malignant Solid Tumors; Mycosis Fungoides; Myelodysplastic Syndromes; Neoplasm Metastasis; Neoplasms; Neoplasms by Histologic Type; Non‑Hodgkin Lymphoma; Non‑Small‑Cell Lung Carcinoma; Ovarian Neoplasms; Pancreatic Neoplasms; Peripheral Nervous System Diseases; Precursor Cell Lymphoblastic Leukemia‑Lymphoma; Primary Cutaneous Anaplastic Large Cell Lymphoma; Recurrence; Renal Cell Carcinoma; Residual Invasive Breast Cancer; Salivary Gland Neoplasms; Sarcoma; Solid Tumors; Squamous Cell Carcinoma of Head and Neck; Stomach Neoplasms; T‑Cell Lymphoma; Transitional Cell Carcinoma; Triple Negative Breast Neoplasms; Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants; Urinary Bladder Neoplasms; Uterine Cervical Neoplasms; Uterine Neoplasms【1】.",
+gpt-oss-120b,class_conditions:adc,graphrag,0.9839,1.0,rule too strict,"['Acquired Immunodeficiency Syndrome', 'Advanced Solid Tumor', 'Anemia, Refractory, with Excess of Blasts', 'Autosomal Dominant Lewy Body Parkinson Disease 4', 'B-Cell Lymphoma', 'Biliary Tract Neoplasms', 'Brain Neoplasms', 'Breast Neoplasms', 'Carcinoma', 'Carcinosarcoma', 'Colonic Neoplasms', 'Colorectal Neoplasms', 'Diabetes Mellitus, Insulin-Dependent, 12', 'Endometrial Neoplasms', 'Gastroesophageal Junction Adenocarcinoma', 'HER2-Positive Primary Breast Cancer', 'HER2-positive Breast Cancer', 'HER2-positive Gastric Cancer', 'Hematologic Diseases', 'Hepatocellular Carcinoma', 'Hodgkin Disease', 'Immune System Diseases', 'Immunoproliferative Disorders', 'Leukemia, Myeloid, Acute', 'Lung Neoplasms', 'Lymphatic Diseases', 'Lymphoma', 'Lymphoma, Large B-Cell, Diffuse', 'Lymphoma, Large-Cell, Anaplastic', 'Lymphoma, T-Cell, Cutaneous', 'Lymphoma, T-Cell, Peripheral', 'Lymphoproliferative Disorders', 'Melanoma', 'Metastatic Urothelial Cancer and Other Malignant Solid Tumors', 'Mycosis Fungoides', 'Myelodysplastic Syndromes', 'Neoplasm Metastasis', 'Neoplasms', 'Neoplasms by Histologic Type', 'Non-Hodgkin Lymphoma', 'Non-Small-Cell Lung Carcinoma', 'Ovarian Neoplasms', 'Pancreatic Neoplasms', 'Peripheral Nervous System Diseases', 'Precursor Cell Lymphoblastic Leukemia-Lymphoma', 'Primary Cutaneous Anaplastic Large Cell Lymphoma', 'Recurrence', 'Renal Cell Carcinoma', 'Residual Invasive Breast Cancer', 'Salivary Gland Neoplasms', 'Sarcoma', 'Solid Tumors', 'Squamous Cell Carcinoma of Head and Neck', 'Stomach Neoplasms', 'T-Cell Lymphoma', 'Transitional Cell Carcinoma', 'Triple Negative Breast Neoplasms', 'Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants', 'Urinary Bladder Neoplasms', 'Uterine Cervical Neoplasms', 'Uterine Neoplasms']",The answer lists exactly all 61 conditions from the gold list and no additional items.,"The clinical‑trial corpus that includes antibody‑drug conjugates studied the following conditions (all 61 listed in the query result):
+
+Acquired Immunodeficiency Syndrome; Advanced Solid Tumor; Anemia, Refractory, with Excess of Blasts; Autosomal Dominant Lewy Body Parkinson Disease 4; B‑Cell Lymphoma; Biliary Tract Neoplasms; Brain Neoplasms; Breast Neoplasms; Carcinoma; Carcinosarcoma; Colonic Neoplasms; Colorectal Neoplasms; Diabetes Mellitus, Insulin‑Dependent, 12; Endometrial Neoplasms; Gastroesophageal Junction Adenocarcinoma; HER2‑Positive Primary Breast Cancer; HER2‑positive Breast Cancer; HER2‑positive Gastric Cancer; Hematologic Diseases; Hepatocellular Carcinoma; Hodgkin Disease; Immune System Diseases; Immunoproliferative Disorders; Leukemia, Myeloid, Acute; Lung Neoplasms; Lymphatic Diseases; Lymphoma; Lymphoma, Large B‑Cell, Diffuse; Lymphoma, Large‑Cell, Anaplastic; Lymphoma, T‑Cell, Cutaneous; Lymphoma, T‑Cell, Peripheral; Lymphoproliferative Disorders; Melanoma; Metastatic Urothelial Cancer and Other Malignant Solid Tumors; Mycosis Fungoides; Myelodysplastic Syndromes; Neoplasm Metastasis; Neoplasms; Neoplasms by Histologic Type; Non‑Hodgkin Lymphoma; Non‑Small‑Cell Lung Carcinoma; Ovarian Neoplasms; Pancreatic Neoplasms; Peripheral Nervous System Diseases; Precursor Cell Lymphoblastic Leukemia‑Lymphoma; Primary Cutaneous Anaplastic Large Cell Lymphoma; Recurrence; Renal Cell Carcinoma; Residual Invasive Breast Cancer; Salivary Gland Neoplasms; Sarcoma; Solid Tumors; Squamous Cell Carcinoma of Head and Neck; Stomach Neoplasms; T‑Cell Lymphoma; Transitional Cell Carcinoma; Triple Negative Breast Neoplasms; Unrespectable Locally Advanced and or Metastatic HER2 Positive Breast Cancer Participants; Urinary Bladder Neoplasms; Uterine Cervical Neoplasms; Uterine Neoplasms. [1]",
+gpt-oss-120b,label_ada:secukinumab,hybrid_long,1.0,0.0,LLM grader error,Less than 1%,The answer states 'Less than 1%' which does not match the accepted percentages of 1% or 1.2%.,Less than 1 % of patients treated with COSENTYX developed anti‑drug antibodies [1].,
+gpt-oss-120b,class_cross:pdl1_inhibitor,hybrid_long,1.0,0.5,rule too lenient,['durvalumab'],"Only durvalumab was asserted, missing atezolizumab and avelumab.","Durvalumab – it is discussed in the open‑access paper that validated three FDA‑approved PD‑L1 antibodies (atezolizumab, avelumab, **durvalumab**) [1] and appears in a clinical trial (NCT03421353) that measures Durvalumab anti‑drug‑antibody titres as an outcome [7].",
+gpt-oss-120b,class_label_nab:integrin_inhibitor,hybrid_long,1.0,0.0,rule too lenient,[],"The answer asserts that no integrin inhibitors have US labels reporting neutralizing antibody figures, failing to list the gold item vedolizumab.","None. The US prescribing information for the integrin inhibitor vedolizumab (ENTYVIO) does not include a reported figure for neutralizing antibodies; the excerpt only provides a description of the drug and its molecular weight, with no immunogenicity data presented【1】.",

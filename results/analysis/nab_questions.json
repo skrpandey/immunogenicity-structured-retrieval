@@ -13,9 +13,9 @@
    "bimekizumab"
   ],
   "nab_figure_extracted": [
-   "secukinumab",
+   "bimekizumab",
    "ixekizumab",
-   "bimekizumab"
+   "secukinumab"
   ],
   "nab_in_context_filtered": [
    "brodalumab",
@@ -28,7 +28,7 @@
    "bimekizumab",
    "ixekizumab"
   ],
-  "graph_summary_chars": 1198
+  "graph_summary_chars": 1192
  },
  {
   "id": "class_label_nab:il23_p19_inhibitor",
@@ -53,7 +53,7 @@
   "nab_in_context_graph": [
    "guselkumab"
   ],
-  "graph_summary_chars": 1178
+  "graph_summary_chars": 1172
  },
  {
   "id": "class_label_nab:pd1_inhibitor",
@@ -74,7 +74,7 @@
    "nivolumab"
   ],
   "nab_in_context_graph": [],
-  "graph_summary_chars": 4286
+  "graph_summary_chars": 4284
  },
  {
   "id": "class_label_nab:pdl1_inhibitor",
@@ -96,7 +96,7 @@
   "nab_in_context_graph": [
    "atezolizumab"
   ],
-  "graph_summary_chars": 3363
+  "graph_summary_chars": 3359
  },
  {
   "id": "class_label_nab:integrin_inhibitor",
@@ -115,7 +115,7 @@
   "nab_in_context_graph": [
    "natalizumab"
   ],
-  "graph_summary_chars": 595
+  "graph_summary_chars": 589
  },
  {
   "id": "class_label_nab:cd20_antibody",
@@ -139,7 +139,7 @@
    "ofatumumab"
   ],
   "nab_in_context_graph": [],
-  "graph_summary_chars": 4347
+  "graph_summary_chars": 4341
  },
  {
   "id": "class_label_nab:adc",
@@ -161,9 +161,10 @@
    "fam-trastuzumab deruxtecan"
   ],
   "nab_in_context_cards_filtered": [
+   "ado-trastuzumab emtansine",
    "fam-trastuzumab deruxtecan"
   ],
   "nab_in_context_graph": [],
-  "graph_summary_chars": 2996
+  "graph_summary_chars": 2990
  }
 ]

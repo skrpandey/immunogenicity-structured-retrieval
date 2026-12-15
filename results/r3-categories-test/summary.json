@@ -1,0 +1,128 @@
+{
+ "categories": {
+  "single_label": [
+   "lookup_target",
+   "lookup_label_ada"
+  ],
+  "cross_study": [
+   "count_trials",
+   "class_trials",
+   "class_conditions",
+   "class_sponsors_p3",
+   "class_cross_source"
+  ],
+  "extracted": [
+   "class_label_nab"
+  ]
+ },
+ "runs": {
+  "r3-llama8b-test": {
+   "llm": "ollama:llama3.1:8b",
+   "scorer": 2,
+   "table": {
+    "single_label": {
+     "n": 47,
+     "vector": 0.9574,
+     "hybrid": 0.9149,
+     "hybrid_long": 0.8936,
+     "filtered": 0.9787,
+     "cards": 0.9149,
+     "cards_filtered": 0.9787,
+     "graph": 1.0,
+     "cypher": 0.7234,
+     "graphrag": 1.0
+    },
+    "cross_study": {
+     "n": 56,
+     "vector": 0.2029,
+     "hybrid": 0.2632,
+     "hybrid_long": 0.2412,
+     "filtered": 0.3299,
+     "cards": 0.8781,
+     "cards_filtered": 0.8684,
+     "graph": 0.9222,
+     "cypher": 0.2465,
+     "graphrag": 0.7889
+    },
+    "extracted": {
+     "n": 7,
+     "vector": 0.0,
+     "hybrid": 0.1857,
+     "hybrid_long": 0.1905,
+     "filtered": 0.3095,
+     "cards": 0.0714,
+     "cards_filtered": 0.281,
+     "graph": 0.2857,
+     "cypher": 0.0,
+     "graphrag": 0.2143
+    },
+    "all": {
+     "n": 110,
+     "vector": 0.5124,
+     "hybrid": 0.5367,
+     "hybrid_long": 0.5167,
+     "filtered": 0.6058,
+     "cards": 0.8425,
+     "cards_filtered": 0.8781,
+     "graph": 0.915,
+     "cypher": 0.4346,
+     "graphrag": 0.8425
+    }
+   }
+  },
+  "r3-gptoss120b-test": {
+   "llm": "bedrock:openai.gpt-oss-120b-1:0",
+   "scorer": 2,
+   "table": {
+    "single_label": {
+     "n": 47,
+     "vector": 1.0,
+     "hybrid": 0.9787,
+     "hybrid_long": 1.0,
+     "filtered": 1.0,
+     "cards": 1.0,
+     "cards_filtered": 1.0,
+     "graph": 0.9787,
+     "cypher": 0.9149,
+     "graphrag": 1.0
+    },
+    "cross_study": {
+     "n": 56,
+     "vector": 0.0858,
+     "hybrid": 0.0845,
+     "hybrid_long": 0.13,
+     "filtered": 0.1847,
+     "cards": 0.9095,
+     "cards_filtered": 0.9119,
+     "graph": 0.9818,
+     "cypher": 0.9119,
+     "graphrag": 0.9905
+    },
+    "extracted": {
+     "n": 7,
+     "vector": 0.0,
+     "hybrid": 0.0952,
+     "hybrid_long": 0.3605,
+     "filtered": 0.2619,
+     "cards": 0.0952,
+     "cards_filtered": 0.3048,
+     "graph": 0.4034,
+     "cypher": 0.4286,
+     "graphrag": 0.381
+    },
+    "all": {
+     "n": 110,
+     "vector": 0.4709,
+     "hybrid": 0.4672,
+     "hybrid_long": 0.5164,
+     "filtered": 0.538,
+     "cards": 0.8964,
+     "cards_filtered": 0.9109,
+     "graph": 0.9437,
+     "cypher": 0.8824,
+     "graphrag": 0.9558
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+# Reference answers for "According to the US label of X, what percentage of patients developed anti-drug antibodies?"
+# Version 2, 2026-12-13. Replaces the pattern rule of version 1, which accepted percentages near the word "antibody".
+#
+# Every Immunogenicity section in the pinned labels (config/labels.lock.yaml) was read in full. A percentage is accepted if the
+# label gives it as the share of treated patients who developed, or tested positive for, antibodies to the drug, in any
+# population and at any time point (the question names neither). Not accepted: neutralizing antibody (NAb) figures of either
+# kind (share of ADA-positive patients or of all patients); subsets of the ADA-positive patients (persistent, transient, high
+# titre); placebo or pre-treatment values; and percentages that are not antibody incidences (clearance, reactions, response).
+version: 2
+labels:
+  secukinumab: {ada: {"1": "pooled trials, 52 weeks (less than 1%, 25/6268)", "1.2": "polymyalgia rheumatica"}, nab: ["8"]}
+  ixekizumab:
+    ada: {"9": "psoriasis, week 12", "22": "psoriasis, 60 weeks", "18": "pediatric psoriasis, week 12", "11": "psoriatic arthritis, 52 weeks",
+          "5.2": "ankylosing spondylitis, 16 weeks", "8.9": "nr-axSpA, 52 weeks"}
+    nab: ["10", "2", "4", "8", "1.5"]
+  brodalumab: {ada: {"3": "psoriasis, 52 weeks"}}
+  bimekizumab:
+    ada: {"45": "psoriasis, 52-56 weeks", "47": "psoriatic arthritis, 52 weeks", "57": "nr-axSpA, 52 weeks", "44": "ankylosing spondylitis, 52 weeks",
+          "59": "hidradenitis suppurativa, 48 weeks"}
+    nab: ["16", "18", "25", "20", "63"]
+  ustekinumab: {ada: {"6": "psoriasis and psoriatic arthritis (6 to 12.4%)", "12.4": "psoriasis and psoriatic arthritis (6 to 12.4%)", "2.9": "Crohn's disease, about 1 year", "4.6": "ulcerative colitis, about 1 year"}}
+  guselkumab:
+    ada: {"6": "psoriasis, week 52", "9": "psoriasis, week 156; also UC4 week 24 and CD3 week 48", "18": "pediatric psoriasis, week 44",
+          "2": "psoriatic arthritis, week 24", "11": "ulcerative colitis, week 56", "5": "Crohn's disease, week 48"}
+    nab: ["7", "16", "13"]          # 6 and 5 are also NAb figures elsewhere in the section
+  risankizumab:
+    ada: {"24": "psoriasis, week 52", "15": "pediatric psoriasis, week 52", "12.1": "psoriatic arthritis, week 28", "3.4": "Crohn's disease, 360 mg, week 64",
+          "1.6": "Crohn's disease, subcutaneous induction, week 12", "8.9": "ulcerative colitis, 180 mg, week 64", "4.4": "ulcerative colitis, 360 mg, week 64"}
+    nab: ["57", "14", "2.3", "33", "0.5", "75", "6.7", "50", "2.2"]          # 15 is also a NAb figure (pediatric, of ADA-positive)
+    other: {"1": "share with higher titres", "6.3": "hypersensitivity reactions", "3.8": "hypersensitivity reactions", "2.5": "injection site reactions", "0.7": "injection site reactions"}
+  tildrakizumab:
+    ada: {"6.5": "psoriasis, week 64", "8.3": "psoriasis, up to 420 weeks", "6.3": "psoriatic arthritis"}
+    nab: ["38.4", "2.5", "37.3", "3.0", "3.6"]
+  mirikizumab: {ada: {"23": "ulcerative colitis, 52 weeks", "13": "Crohn's disease, 52 weeks"}, subset: {"38": "titre of 1:160 or more, of ADA-positive"}}
+  pembrolizumab: {ada: {"2.1": "pooled, treatment-emergent"}, nab: ["0.5"]}
+  nivolumab:
+    ada: {"11": "single agent", "38": "with ipilimumab, melanoma", "56": "with ipilimumab, hepatocellular carcinoma", "26": "with ipilimumab, renal and colorectal; mesothelioma",
+          "37": "with ipilimumab, lung", "34": "with ipilimumab and chemotherapy, lung"}
+    nab: ["7", "12", "41", "3", "2.9", "3.9", "8"]
+    other: {"20": "increase in clearance"}
+  cemiplimab: {ada: {"2": "pooled, 8 to 19 months"}}
+  atezolizumab: {ada: {"13": "range across 9 studies, first year", "36": "range across 9 studies, first year"}, nab: ["24", "83"], other: {"20": "clearance", "10": "clearance", "49": "clearance"}}
+  durvalumab: {ada: {"3.6": "pooled, 10 to 48 weeks"}, nab: ["8.5"]}
+  avelumab:
+    ada: {"8.9": "Merkel 200 Part A", "8.2": "Merkel 200 Part B", "19": "Bladder 100", "18": "Solid Tumor, UC cohort", "16": "Renal 101"}
+    nab: ["71", "89", "97", "78"]
+    other: {"15": "clearance"}
+  vedolizumab: {ada: {"6": "intravenous, 52 weeks", "3.4": "subcutaneous, 52 weeks"}, subset: {"1": "persistent"}}
+  natalizumab: {ada: {"9": "MS1, at least once", "10": "Crohn's disease, at least once"}, subset: {"6": "more than one occasion", "5": "more than one occasion"}, other: {"82": "timing among persistently positive"}}
+  rituximab: {ada: {"1.1": "lymphoma", "11": "rheumatoid arthritis", "23": "GPA/MPA, 18 months", "19": "pediatric GPA/MPA, month 18", "56": "pemphigus, 18 months, non-US rituximab", "32": "pemphigus, week 52"}}
+  ocrelizumab: {ada: {"1": "adults, studies 1-3 (~1%)", "2.2": "pediatric, study 5"}}
+  ofatumumab: {ada: {"0.2": "treatment-induced"}}
+  ado-trastuzumab emtansine: {ada: {"5": "seven trials, median 10 months"}, nab: ["45"]}
+  fam-trastuzumab deruxtecan: {ada: {"2.2": "single agent 5.4 mg/kg", "2.6": "single agent 6.4 mg/kg", "7.7": "with pertuzumab"}, nab: ["6", "18"]}
+  brentuximab vedotin: {ada: {"37": "Studies 1 and 2, treatment-emergent", "8": "LBCL, Study 8"}, nab: ["62"], subset: {"7": "persistent", "30": "transient"}, other: {"1": "infusion reactions"}}
+  enfortumab vedotin: {ada: {"3.7": "single agent", "1.3": "with pembrolizumab, MIBC", "7": "with pembrolizumab, la/mUC"}, question: false}   # version 1 found no percentage (bulleted list), so no question was asked
+  # tuning classes
+  adalimumab:
+    ada: {"5": "ELISA, RA, adult UC, uveitis", "16": "ELISA, JIA", "7": "ELISA, young JIA, HS", "13": "ELISA, PsA", "9": "ELISA, AS", "3": "ELISA, Crohn's, pediatric UC",
+          "8": "ELISA, psoriasis", "10": "ELISA, low drug level, pediatric Crohn's", "21": "ELISA, low drug level, UC, psoriasis, uveitis", "28": "ELISA, low drug level, HS",
+          "33": "ECL, pediatric UC", "61": "ECL, HS", "40": "ECL, uveitis", "1": "RA with methotrexate", "12": "RA monotherapy", "6": "JIA with methotrexate", "26": "JIA monotherapy"}
+    other: {"22": "share of subjects with low drug level"}
+  infliximab:
+    ada: {"10": "RA and Crohn's", "15": "PsA", "36": "psoriasis 5 mg/kg", "51": "psoriasis 3 mg/kg", "20": "psoriasis induction 5 mg/kg", "27": "psoriasis induction 3 mg/kg", "7": "pediatric UC, EIA", "52": "pediatric UC, ECLIA"}
+    other: {"14.1": "infusion reactions", "23.0": "infusion reactions", "1": "serious infusion reactions"}
+  etanercept:
+    ada: {"6": "adults, at least once", "3.6": "psoriasis, range over time points", "8.7": "psoriasis, range over time points", "10": "pediatric psoriasis, week 48", "16": "pediatric psoriasis, week 264"}
+    other: {"11": "antinuclear antibodies", "5": "antinuclear antibodies, placebo", "15": "anti-dsDNA", "4": "anti-dsDNA, placebo", "3": "anti-dsDNA"}
+  golimumab: {ada: {"3": "RA, EIA, week 24", "21": "RA, drug-tolerant EIA", "19": "PsA and AS, drug-tolerant EIA", "31": "pJIA, drug-tolerant EIA"}}
+  certolizumab pegol:
+    ada: {"8": "Crohn's; psoriasis 400 mg", "3": "Crohn's with immunosuppressants", "11": "Crohn's without immunosuppressants", "23": "long-term Crohn's", "7": "RA",
+          "19": "psoriasis 200 mg", "97": "nr-axSpA, ECL", "92.4": "JIA, ECL"}
+    nab: ["6", "2", "45"]
+    other: {"73": "drug level reduction", "17": "drug level reduction", "48": "ACR20", "60": "ACR20", "35": "ACR20", "59": "ACR20", "33": "ACR20", "56": "ACR20"}
+  tocilizumab: {ada: {"2": "24-week studies", "0.8": "SC-I", "1.6": "SC-II", "0.9": "SC all exposure", "1.8": "systemic sclerosis, week 96"}, nab: ["1", "1.4", "0.5"], other: {"99": "tested", "90.2": "tested"}}
+  sarilumab: {ada: {"4.0": "RA 200 mg", "5.7": "RA 150 mg", "9.2": "RA monotherapy", "1.8": "PMR", "4.3": "pJIA"}, nab: ["1.0", "1.6", "0.2", "6.9"], other: {"1.9": "placebo", "2.3": "before treatment"}}
