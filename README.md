@@ -5,7 +5,7 @@ Data and analysis scripts for the manuscript "Evaluating Structured Retrieval fo
 | Folder | Contents |
 |---|---|
 | `data/` | Questions with reference answers, paraphrased questions, the 31 drugs (class, target, aliases), pinned DailyMed labels, graph schema, the rule for ADA outcome measures (`ada_outcomes.yaml`), the label percentages accepted as ADA incidence (`label_ada_reference.yaml`), the reference answers used before the correction (`questions_original_key.jsonl`), the records in the collection, source record manifest (URL, retrieval date, SHA-256, licence) |
-| `audit/` | Audit of the reference answers: every label percentage with its sentence and category, every trial outcome decision, and the answers on which rule-based scoring and LLM grading disagreed |
+| `audit/` | Audit of the reference answers: every label percentage with its sentence and category, every trial outcome decision, and the answers on which rule-based scoring and LLM grading disagreed. The `author_check` columns record a manual check (2026-12-17) of every percentage and of the 51 trial decisions changed by the correction |
 | `prompts/` | Answering, query-generation, extraction and paraphrase prompts; grading and extraction-audit rubrics |
 | `results/` | Every stored answer with its rule-based score and LLM grade, for test, tuning, paraphrased and repeat runs; graph facts without extracted findings; `analysis/` reference check and NAb question analysis |
 | `extraction/` | Every proposed finding with its acceptance or rejection reason, and the field-level audit |

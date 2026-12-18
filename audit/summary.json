@@ -5,8 +5,8 @@
   "accepted_v2": 71,
   "v1_wrong_by_category": {
    "NAb": 38,
-   "other": 12,
-   "subset of ADA-positive": 6
+   "other": 11,
+   "subset of ADA-positive": 7
   },
   "labels_with_wrong_values": 15,
   "labels_with_nab_accepted": 12,

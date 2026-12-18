@@ -27,7 +27,8 @@ labels:
     ada: {"24": "psoriasis, week 52", "15": "pediatric psoriasis, week 52", "12.1": "psoriatic arthritis, week 28", "3.4": "Crohn's disease, 360 mg, week 64",
           "1.6": "Crohn's disease, subcutaneous induction, week 12", "8.9": "ulcerative colitis, 180 mg, week 64", "4.4": "ulcerative colitis, 360 mg, week 64"}
     nab: ["57", "14", "2.3", "33", "0.5", "75", "6.7", "50", "2.2"]          # 15 is also a NAb figure (pediatric, of ADA-positive)
-    other: {"1": "share with higher titres", "6.3": "hypersensitivity reactions", "3.8": "hypersensitivity reactions", "2.5": "injection site reactions", "0.7": "injection site reactions"}
+    subset: {"1": "share with higher titres"}
+    other: {"6.3": "hypersensitivity reactions", "3.8": "hypersensitivity reactions", "2.5": "injection site reactions", "0.7": "injection site reactions"}
   tildrakizumab:
     ada: {"6.5": "psoriasis, week 64", "8.3": "psoriasis, up to 420 weeks", "6.3": "psoriatic arthritis"}
     nab: ["38.4", "2.5", "37.3", "3.0", "3.6"]
@@ -72,5 +73,5 @@ labels:
           "19": "psoriasis 200 mg", "97": "nr-axSpA, ECL", "92.4": "JIA, ECL"}
     nab: ["6", "2", "45"]
     other: {"73": "drug level reduction", "17": "drug level reduction", "48": "ACR20", "60": "ACR20", "35": "ACR20", "59": "ACR20", "33": "ACR20", "56": "ACR20"}
-  tocilizumab: {ada: {"2": "24-week studies", "0.8": "SC-I", "1.6": "SC-II", "0.9": "SC all exposure", "1.8": "systemic sclerosis, week 96"}, nab: ["1", "1.4", "0.5"], other: {"99": "tested", "90.2": "tested"}}
-  sarilumab: {ada: {"4.0": "RA 200 mg", "5.7": "RA 150 mg", "9.2": "RA monotherapy", "1.8": "PMR", "4.3": "pJIA"}, nab: ["1.0", "1.6", "0.2", "6.9"], other: {"1.9": "placebo", "2.3": "before treatment"}}
+  tocilizumab: {ada: {"2": "24-week studies", "0.8": "SC-I", "1.6": "SC-II", "0.9": "SC all exposure", "1.8": "systemic sclerosis, week 96"}, nab: ["1", "1.4"], other: {"99": "tested", "90.2": "tested", "0.5": "NAb, placebo"}}
+  sarilumab: {ada: {"4.0": "RA 200 mg", "5.7": "RA 150 mg", "9.2": "RA monotherapy", "1.8": "PMR", "4.3": "pJIA"}, nab: ["1.0", "1.6", "6.9"], other: {"1.9": "placebo", "0.2": "NAb, placebo", "2.3": "before treatment"}}
